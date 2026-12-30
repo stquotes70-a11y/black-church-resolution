@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitleTag">Zeloura Sanctuary Studio — Church Funeral Resolution &amp; Guest Book Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --studio-bg: #F2EEE8;
+  --panel-bg: #FFFFFF;
+  --ui-primary: #3B1954;
+  --ui-primary-dark: #280F3B;
+  --ui-gold: #C59B3B;
+  --ui-gold-soft: #FAF2DF;
+  --ink: #221A28;
+  --muted: #6C5F75;
+  --border: rgba(59, 25, 84, 0.14);
+  --sage: #2E6A4F;
+  --sage-soft: #E5F3EC;
+  --warn: #A34128;
+  --warn-soft: #FCECE7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--studio-bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+/* Demo Banner */
+.demo-banner {
+  background: linear-gradient(90deg, #270E3A, #4A1E6B, #270E3A);
+  color: #FCF9F2;
+  padding: 9px 18px;
+  display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+  font-size: 13px; font-weight: 600; border-bottom: 2px solid #C59B3B;
+  position: sticky; top: 0; z-index: 120;
+}
+.demo-cta {
+  background: linear-gradient(135deg, #E2BD63, #C59B3B); color: #210B31;
+  padding: 5px 15px; border-radius: 999px; font-weight: 800; text-decoration: none; font-size: 12.5px;
+}
+
+/* Luxury Editorial Studio Header */
+.topbar {
+  background: linear-gradient(135deg, var(--ui-primary-dark) 0%, var(--ui-primary) 52%, var(--ui-primary-dark) 100%);
+  color: #FCF9F2;
+  padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap;
+  border-bottom: 2px solid rgba(229, 193, 109, 0.72);
+  position: sticky; top: 0; z-index: 90;
+  box-shadow: 0 10px 28px rgba(24, 9, 36, 0.24), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+@media (max-width: 1240px) { .topbar { flex-wrap: wrap; } }
+.brand-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand-crest {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #F7DF9B 0%, #C59B3B 62%, #8A6418 100%);
+  color: #210B31;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 16px;
+  border: 2px solid rgba(255, 245, 214, 0.75);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+}
+.brand-kicker { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: #EED083; font-weight: 800; }
+.brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.05; margin-top: 1px; white-space: nowrap; }
+
+.mode-pills {
+  display: flex; background: rgba(15, 5, 24, 0.34); padding: 3px; border-radius: 999px; gap: 2px;
+  border: 1px solid rgba(229, 193, 109, 0.30);
+  backdrop-filter: blur(8px);
+}
+.mpill {
+  padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  color: rgba(252,249,242,0.84); transition: all 0.16s ease; white-space: nowrap;
+}
+.mpill:hover { color: #FFFFFF; background: rgba(255,255,255,0.08); }
+.mpill.active {
+  background: linear-gradient(135deg, #F0CF7B 0%, #C79936 100%);
+  color: #210B31;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+}
+
+.top-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.theme-dots {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(15, 5, 24, 0.32); padding: 5px 10px; border-radius: 999px;
+  border: 1px solid rgba(229, 193, 109, 0.28);
+}
+.tdot {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.55); transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.tdot:hover { transform: scale(1.18); border-color: #F5DA92; }
+.tdot.active { border-color: #F5DA92; transform: scale(1.18); box-shadow: 0 0 0 2px rgba(245,218,146,0.35); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; transition: all 0.15s ease;
+}
+.btn-gold { background: linear-gradient(135deg, #E5C16D 0%, #C29534 100%); color: #240E35; box-shadow: 0 5px 15px rgba(0,0,0,0.22); }
+.btn-gold:hover { filter: brightness(1.06); }
+.btn-outline-light { background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.24); color: #FCF9F2; }
+.btn-outline-light:hover { background: rgba(255,255,255,0.20); }
+.btn-royal { background: var(--ui-primary); color: #FCF9F2; }
+.btn-royal:hover { filter: brightness(1.12); }
+.btn-soft { background: #F6F2EC; border: 1.5px solid var(--border); color: var(--ink); }
+.btn-soft:hover { border-color: var(--ui-gold); }
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+/* 2-Pane Split Workspace */
+.studio {
+  display: grid;
+  grid-template-columns: 490px minmax(0, 1fr);
+  min-height: calc(100vh - 68px);
+}
+
+/* Left Guided Editor */
+.editor-pane {
+  background: var(--panel-bg);
+  border-right: 1.5px solid var(--border);
+  padding: 18px 20px 44px;
+  overflow-y: auto;
+  max-height: calc(100vh - 68px);
+  position: sticky;
+  top: 68px;
+}
+.step-tabs {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  background: #F4EFE8; padding: 4px; border-radius: 12px; margin-bottom: 16px;
+}
+.stab {
+  padding: 8px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+  color: var(--muted); text-align: center; transition: all 0.15s ease;
+}
+.stab.active { background: var(--ui-primary); color: #FCF9F2; box-shadow: 0 3px 10px rgba(59,25,84,0.22); }
+
+.sec-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 14px; font-weight: 700; color: var(--ui-primary); letter-spacing: 0.04em;
+  margin: 14px 0 9px; padding-bottom: 5px; border-bottom: 1px solid var(--border);
+}
+.sec-title:first-child { margin-top: 0; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.input, select.input, textarea.input {
+  width: 100%; background: #FAF8F5; border: 1.5px solid var(--border); border-radius: 9px;
+  padding: 8px 10px; font-size: 13px; font-weight: 500; outline: none;
+}
+.input:focus { border-color: var(--ui-gold); background: #FFFFFF; }
+.color-input {
+  width: 100%; height: 38px; padding: 3px 5px; border-radius: 9px;
+  border: 1.5px solid var(--border); background: #FAF8F5; cursor: pointer;
+}
+
+/* Border Style Mini Cards (12 Styles) */
+.border-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.bcard {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border-radius: 10px; border: 1.5px solid var(--border); background: #FAF8F5;
+  text-align: left; font-size: 12px; font-weight: 700; transition: all 0.14s ease;
+}
+.bcard:hover { border-color: var(--ui-gold); }
+.bcard.active { border-color: var(--ui-gold); background: var(--ui-gold-soft); box-shadow: 0 0 0 2px rgba(197,155,59,0.22); }
+.bmini {
+  width: 26px; height: 32px; border-radius: 4px; flex-shrink: 0;
+  border: 2px solid var(--ui-primary); background: #FCF9F2;
+  display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--ui-gold);
+}
+
+/* Color Presets */
+.preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+.pbtn {
+  display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+  border-radius: 9px; border: 1.5px solid var(--border); background: #FAF8F5;
+  font-size: 11px; font-weight: 700;
+}
+.pbtn:hover { border-color: var(--ui-gold); }
+.pdot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid #C59B3B; }
+
+/* Inner Layout Cards (5 Layouts) */
+.layout-card {
+  padding: 9px 12px; border-radius: 11px; border: 1.5px solid var(--border);
+  background: #FAF8F5; text-align: left; margin-bottom: 7px; width: 100%;
+  transition: all 0.14s ease;
+}
+.layout-card.active { border-color: var(--ui-gold); background: var(--ui-gold-soft); }
+
+.check-row {
+  display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600;
+  padding: 6px 8px; border-radius: 8px; background: #FAF8F5; margin-bottom: 5px; cursor: pointer;
+}
+.check-row input { width: 15px; height: 15px; accent-color: var(--ui-primary); }
+
+/* Right Live Certificate Preview */
+.preview-pane {
+  padding: 20px 28px 60px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; overflow-y: auto;
+}
+.preview-toolbar {
+  width: 100%; max-width: 816px; background: #FFFFFF; border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 9px 15px; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  box-shadow: 0 6px 20px rgba(34, 15, 50, 0.06);
+}
+.fit-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+  border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--sage-soft); color: var(--sage);
+}
+.fit-pill.warn { background: var(--warn-soft); color: var(--warn); }
+.inline-hint {
+  font-size: 12px; color: var(--ui-primary); font-weight: 700;
+  background: var(--ui-gold-soft); padding: 4px 10px; border-radius: 999px;
+}
+
+.sheet-stage { width: 100%; display: flex; justify-content: center; }
+.paper-sheet {
+  width: 816px; height: 1056px; background: #FCF9F2;
+  box-shadow: 0 24px 64px rgba(34, 15, 50, 0.22), 0 4px 16px rgba(0,0,0,0.08);
+  position: relative; overflow: hidden; transform-origin: top center;
+}
+.paper-sheet.a4 { width: 794px; height: 1123px; }
+.frame-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Direct Inline Editable Styling on Live Preview (Zero Design Break!) */
+[contenteditable="true"] {
+  outline: none;
+  border-radius: 4px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  cursor: text;
+}
+[contenteditable="true"]:hover {
+  background: rgba(197, 155, 59, 0.11);
+  box-shadow: 0 0 0 1px rgba(197, 155, 59, 0.45);
+}
+[contenteditable="true"]:focus {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1.5px #C59B3B;
+}
+
+.cert-inner {
+  position: absolute;
+  inset: 64px 74px 64px 74px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.cert-header { text-align: center; }
+.cert-church-logo { max-height: 44px; max-width: 116px; object-fit: contain; margin: 0 auto 4px; display: block; }
+.cert-church-name { font-size: 14.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.cert-church-addr { font-size: 12.5px; letter-spacing: 0.04em; opacity: 0.82; margin-top: 2px; }
+.cert-top-rule { width: 160px; height: 1.5px; margin: 7px auto; }
+.cert-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.20em; text-transform: uppercase; }
+
+.honoree-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 8px 0 6px; }
+.honoree-stack { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 6px 0; }
+.portrait-frame {
+  width: 92px; height: 112px; border-radius: 50%; border: 3px solid #C59B3B; padding: 3px;
+  background: #FFFFFF; box-shadow: 0 6px 16px rgba(0,0,0,0.16); flex-shrink: 0; overflow: hidden;
+}
+.portrait-frame.circle { width: 96px; height: 96px; }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.honoree-name { font-size: 32px; font-weight: 700; line-height: 1.06; }
+.honoree-dates {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; opacity: 0.85;
+}
+.scripture-box {
+  text-align: center; font-style: italic; font-size: 13px; line-height: 1.32;
+  padding: 6px 16px; margin: 4px 0 8px;
+  border-top: 1px solid rgba(197, 155, 59, 0.35); border-bottom: 1px solid rgba(197, 155, 59, 0.35);
+}
+.scripture-ribbon {
+  text-align: center; font-style: italic; font-size: 13px; line-height: 1.32;
+  padding: 9px 18px; margin: 6px 0 10px; border-radius: 8px;
+}
+
+.cert-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.cert-body.two-col {
+  display: block; column-count: 2; column-gap: 24px;
+  padding-top: 6px;
+}
+.cert-body.two-col .res-p { margin-bottom: 8px; break-inside: avoid; }
+.res-p { text-align: justify; line-height: 1.38; }
+.res-lead { font-weight: 700; font-size: 0.90em; letter-spacing: 0.04em; }
+
+/* Layout 3: Memorial Accent Sidebar */
+.sidebar-layout {
+  display: grid; grid-template-columns: 208px 1fr; gap: 22px; flex: 1; align-items: stretch; margin: 6px 0;
+}
+.side-strip {
+  border-radius: 12px; padding: 16px 14px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; gap: 10px;
+}
+
+.cert-footer { margin-top: 8px; }
+.humbly-line { text-align: center; font-style: italic; font-size: 13.5px; font-weight: 600; margin-bottom: 8px; }
+.sig-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; }
+.sig-col { flex: 1; text-align: center; }
+.sig-line { border-bottom: 1.2px solid currentColor; opacity: 0.55; height: 20px; margin-bottom: 4px; }
+.sig-name { font-weight: 700; font-size: 13px; }
+.sig-role { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.78; }
+.seal-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.adopted-line {
+  text-align: center; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 7px; opacity: 0.78;
+}
+
+/* Guest Book Table */
+.gb-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.gb-table th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 10px; text-align: left; border-bottom: 2px solid #C59B3B; }
+.gb-table td { height: 45px; border-bottom: 1px solid rgba(197, 155, 59, 0.35); border-right: 1px solid rgba(197, 155, 59, 0.20); padding: 6px 10px; }
+.gb-table td:last-child { border-right: none; }
+
+/* Modals (Saved Certificates Folder & White-Label Settings) */
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(20, 8, 28, 0.56); backdrop-filter: blur(4px);
+  z-index: 150; display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-bg.open { display: flex; }
+.modal-box {
+  width: min(780px, 96vw); max-height: 88vh; overflow-y: auto;
+  background: #FFFFFF; border-radius: 22px; border: 2px solid var(--ui-gold);
+  padding: 24px 28px; box-shadow: 0 28px 68px rgba(0,0,0,0.34);
+}
+.folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+.folder-card {
+  background: #FAF8F5; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.folder-tag {
+  display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 8px;
+  border-radius: 999px; background: var(--ui-gold-soft); color: var(--ui-primary);
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: #2B113F; color: #FCF9F2; border: 1.5px solid #C59B3B;
+  padding: 12px 20px; border-radius: 13px; font-size: 13px; font-weight: 700;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.26); z-index: 200;
+  opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.25s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1120px) {
+  .studio { grid-template-columns: 1fr; }
+  .editor-pane { max-height: none; position: static; border-right: none; border-bottom: 1.5px solid var(--border); }
+  .preview-pane { padding: 16px 10px 44px; }
+}
+
+@media print {
+  @page { size: letter portrait; margin: 0; }
+  body { background: #FFFFFF !important; }
+  .topbar, .demo-banner, .editor-pane, .preview-toolbar, .toast, .modal-bg { display: none !important; }
+  .studio { display: block !important; }
+  .preview-pane { padding: 0 !important; overflow: visible !important; }
+  .sheet-stage { display: block !important; height: auto !important; }
+  .paper-sheet { box-shadow: none !important; transform: none !important; margin: 0 !important; width: 8.5in !important; height: 11in !important; }
+  .paper-sheet.a4 { width: 210mm !important; height: 297mm !important; }
+  [contenteditable="true"] { background: transparent !important; box-shadow: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="demoBanner" class="demo-banner" style="display:none;">
+  <span>✦ <strong>FREE INTERACTIVE DEMO</strong> — Try all 16 Church Roles, 12 Borders, 5 Inner Layouts &amp; Live Editing! PDF Print &amp; Folder Save unlock in the Full Download.</span>
+  <a class="demo-cta" href="https://www.etsy.com/shop/ZelouraDesign" target="_blank" rel="noopener">Get Full Studio + 20 Word Templates on Etsy →</a>
+</div>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-crest" id="brandCrest">Z</div>
+    <div>
+      <div class="brand-kicker" id="brandKicker">ZELOURA SANCTUARY STUDIO</div>
+      <div class="brand-name" id="brandName">Church Resolution &amp; Memorial Builder</div>
+    </div>
+  </div>
+
+  <div class="mode-pills">
+    <button class="mpill active" id="modeResBtn" onclick="setDocMode('resolution')">1. Resolution</button>
+    <button class="mpill" id="modeProgBtn" onclick="setDocMode('program')">2. Order of Service</button>
+    <button class="mpill" id="modeGbBtn" onclick="setDocMode('guestbook')">3. Guest Book</button>
+    <button class="mpill" id="modeTyBtn" onclick="setDocMode('thankyou')">4. Thank You Cards</button>
+  </div>
+
+  <div class="top-actions">
+    <div class="theme-dots" title="Switch Studio Theme">
+      <button class="tdot active" id="td_purple" style="background:#3B1954;" onclick="quickStudioTheme('#3B1954','#250D38','royal-purple','td_purple')" title="Royal Purple"></button>
+      <button class="tdot" id="td_burgundy" style="background:#6B1D2F;" onclick="quickStudioTheme('#6B1D2F','#45101D','burgundy-gold','td_burgundy')" title="Deep Burgundy"></button>
+      <button class="tdot" id="td_navy" style="background:#1B2A44;" onclick="quickStudioTheme('#1B2A44','#0F192B','midnight-navy','td_navy')" title="Midnight Navy"></button>
+      <button class="tdot" id="td_emerald" style="background:#1D4A3A;" onclick="quickStudioTheme('#1D4A3A','#102E23','emerald-brass','td_emerald')" title="Emerald Sanctuary"></button>
+    </div>
+    <button class="btn btn-outline-light btn-sm" id="paperToggleBtn" onclick="togglePaperSize()">US Letter</button>
+    <button class="btn btn-outline-light btn-sm" id="folderBtn" onclick="openFolderModal()">📁 Saved (0)</button>
+    <button class="btn btn-outline-light btn-sm" onclick="openSettingsModal()" title="Settings &amp; Branding">⚙</button>
+    <button class="btn btn-gold" onclick="printCertificate()">🖨 Print / PDF</button>
+  </div>
+</header>
+
+<div class="studio">
+  <!-- LEFT: 5 CLEAN TABS (HONOREE, CHURCH, BORDERS & COLORS, FONTS & LAYOUT, WORDING) -->
+  <aside class="editor-pane">
+    <div class="step-tabs">
+      <button class="stab active" id="st_1" onclick="setEditorStep(1)">1. Honoree</button>
+      <button class="stab" id="st_2" onclick="setEditorStep(2)">2. Church</button>
+      <button class="stab" id="st_3" onclick="setEditorStep(3)">3. Borders</button>
+      <button class="stab" id="st_4" onclick="setEditorStep(4)">4. Fonts</button>
+      <button class="stab" id="st_5" onclick="setEditorStep(5)">5. Wording</button>
+    </div>
+    <div id="editorBody"></div>
+  </aside>
+
+  <!-- RIGHT: LIVE EDITABLE 8.5x11 / A4 CERTIFICATE CANVAS -->
+  <section class="preview-pane">
+    <div class="preview-toolbar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="fit-pill" id="fitStatus">✓ Fits Perfectly on 1 Page</span>
+        <span class="inline-hint">✎ Click any text on certificate to edit directly</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label style="font-size:11.5px;font-weight:700;color:var(--muted);">Size:</label>
+        <input type="range" id="fontSlider" min="10.5" max="15.5" step="0.3" value="13.2" oninput="setFontScale(this.value)" style="width:84px;accent-color:var(--ui-primary);">
+        <button class="btn btn-soft btn-sm" onclick="autoFitOnePage()">Auto-Fit</button>
+        <button class="btn btn-royal btn-sm" onclick="saveToFolder()">Save ✓</button>
+      </div>
+    </div>
+
+    <div class="sheet-stage" id="sheetStage">
+      <div class="paper-sheet" id="paperSheet"></div>
+    </div>
+  </section>
+</div>
+
+<!-- SAVED CERTIFICATES FOLDER MODAL -->
+<div class="modal-bg" id="folderModal" onclick="if(event.target===this) closeModals()">
+  <div class="modal-box" id="folderModalBody"></div>
+</div>
+
+<!-- WHITE-LABEL SETTINGS MODAL -->
+<div class="modal-bg" id="settingsModal" onclick="if(event.target===this) closeModals()">
+  <div class="modal-box" id="settingsModalBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const IS_DEMO = true;
+const ROLE_PRESETS = [{"id": "church_mother", "label": "Church Mother", "defaultTitle": "Mother", "defaultPronoun": "she", "defaultScripture": "prov31", "whereas": ["Almighty God, in His infinite wisdom, divine providence, and unfailing love, has seen fit to call from earthly labor to eternal reward our beloved {TITLE} {NAME} on {SUNSET}; and", "{TITLE} {NAME} was a cherished pillar and faithful servant of {CHURCH} for {YEARS} years, gracing the front pews with quiet dignity, fervent prayer, and an unshakable love for the Lord; and", "as a revered Mother of the Church, {SUB} nurtured generations of believers with godly wisdom, gentle counsel, a warm embrace, and a steadfast example of Christian grace; and", "we bow in humble submission to the sovereign will of our Heavenly Father, knowing that He is too wise to err and too just to make a mistake, and that earth has no sorrow that Heaven cannot heal;"], "resolved": ["that the Pastor, Officers, and Members of {CHURCH} extend our deepest, most heartfelt sympathy to {FAMILY}, wrapping you in our continuous prayers for God’s comfort and peace; and", "that a copy of this official Resolution of Respect be presented to the bereaved family as a lasting keepsake, and a permanent copy be entered into the historical archives of {CHURCH}."]}, {"id": "pastor_bishop", "label": "Pastor / Bishop / Elder", "defaultTitle": "Pastor", "defaultPronoun": "he", "defaultScripture": "2tim4", "whereas": ["our Sovereign God, in His omnipotent wisdom and everlasting mercy, has summoned from the earthly vineyard to eternal rest His faithful shepherd, {TITLE} {NAME}, on {SUNSET}; and", "{TITLE} {NAME} faithfully shepherded, preached, and labored in the Gospel at {CHURCH} for {YEARS} years, rightly dividing the Word of Truth with anointing, courage, and compassion; and", "{POS} visionary leadership, tireless intercession, and unwavering devotion to winning souls transformed countless lives and built a spiritual foundation that will endure for generations; and", "though our pulpit is silent and our hearts are heavy, we rejoice in the blessed assurance that {SUB} has heard the Master declare, “Well done, thou good and faithful servant”;"], "resolved": ["that the Officers, Ministerial Staff, and Congregation of {CHURCH} bow in humble submission to God’s divine will while extending our profound love and sympathy to {FAMILY}; and", "that this Resolution be formally presented to the family and permanently recorded in the official archives of {CHURCH} in enduring tribute to {POS} sacred ministry."]}, {"id": "first_lady", "label": "First Lady", "defaultTitle": "First Lady", "defaultPronoun": "she", "defaultScripture": "prov31", "whereas": ["our Heavenly Father, in His boundless wisdom and tender mercy, has called from earthly service to heavenly glory our gracious and beloved {TITLE} {NAME} on {SUNSET}; and", "{TITLE} {NAME} stood faithfully beside the leadership of {CHURCH} for {YEARS} years, radiating elegance, humility, hospitality, and steadfast devotion to the Body of Christ; and", "{SUB} poured love into the women, youth, and families of this congregation, offering a listening ear, a praying heart, and a radiant spirit of encouragement to all who crossed {POS} path; and", "we submit humbly to the will of an All-Wise God, finding comfort in the promise that to be absent from the body is to be present with the Lord;"], "resolved": ["that the Pastor, Officers, and Members of {CHURCH} offer our deepest condolences and unwavering love to {FAMILY} during this sacred season of bereavement; and", "that a framed copy of this Resolution be presented to the family and a permanent record be preserved in the archives of {CHURCH}."]}, {"id": "deacon", "label": "Deacon", "defaultTitle": "Deacon", "defaultPronoun": "he", "defaultScripture": "matt25", "whereas": ["Almighty God, in His divine wisdom and perfect timing, has called from earthly labor to eternal reward our dedicated servant, {TITLE} {NAME}, on {SUNSET}; and", "{TITLE} {NAME} walked faithfully with {CHURCH} for {YEARS} years, serving honorably on the Deacon Board with integrity, humility, and a genuine servant’s heart; and", "{SUB} stood faithfully on the walls of Zion—praying with the sick, comforting the bereaved, supporting the Pastor, and tending to the spiritual and practical needs of the congregation; and", "we bow in humble submission to the Sovereign Will of God, trusting that {POS} earthly labor was not in vain and that {POS} works do follow {OBJ};"], "resolved": ["that the Pastor, Deacon Board, Officers, and Members of {CHURCH} express our deepest, heartfelt sympathy to {FAMILY}, praying that the Lord grants you strength and peace; and", "that a copy of this Resolution be presented to the family and a copy be permanently filed in the official records of {CHURCH}."]}, {"id": "deaconess", "label": "Deaconess", "defaultTitle": "Deaconess", "defaultPronoun": "she", "defaultScripture": "matt25", "whereas": ["our Heavenly Father, in His infinite wisdom and everlasting love, has called home from labor to reward our faithful {TITLE} {NAME} on {SUNSET}; and", "{TITLE} {NAME} served {CHURCH} with devotion for {YEARS} years as a consecrated Deaconess, preparing the Lord’s Table, visiting the sick and shut-in, and exemplifying holiness in word and deed; and", "{POS} quiet strength, gentle spirit, and faithful intercession blessed every ministry {SUB} touched and left an indelible mark on the hearts of our church family; and", "we submit with humble hearts to the will of Almighty God, knowing that earth has no sorrow that Heaven cannot heal;"], "resolved": ["that the Pastor, Deaconess Board, Officers, and Members of {CHURCH} extend our sincere love and deepest condolences to {FAMILY}; and", "that a copy of this Resolution be presented to the grieving family and a permanent copy be retained in the archives of {CHURCH}."]}, {"id": "choir_member", "label": "Choir Member / Musician", "defaultTitle": "Sister", "defaultPronoun": "she", "defaultScripture": "rev14", "whereas": ["Almighty God, in His infinite wisdom, has called our beloved {TITLE} {NAME} from our earthly choir stand to join the Heavenly Choir on {SUNSET}; and", "{TITLE} {NAME} faithfully served {CHURCH} for {YEARS} years, lifting {POS} anointed voice in the Music Ministry, making a joyful noise unto the Lord and ushering the congregation into God’s presence; and", "through every hymn, anthem, and song of Zion, {SUB} comforted heavy hearts, lifted weary spirits, and glorified our Savior with passion and faithfulness; and", "though {POS} seat in the choir stand is now vacant, the melody of {POS} faith and love will forever echo in our sanctuary and in our hearts;"], "resolved": ["that the Pastor, Music Ministry, Officers, and Members of {CHURCH} extend our deepest sympathy and love to {FAMILY}, praying God’s peace surrounds you; and", "that a copy of this Resolution be presented to the family and permanently preserved in the archival records of {CHURCH}."]}, {"id": "usher_board", "label": "Usher Board Member", "defaultTitle": "Sister", "defaultPronoun": "she", "defaultScripture": "psalm84", "whereas": ["our Heavenly Father, in His divine wisdom, has called from earthly duty to eternal rest our faithful doorkeeper, {TITLE} {NAME}, on {SUNSET}; and", "{TITLE} {NAME} served {CHURCH} with gladness for {YEARS} years on the Usher Board, choosing rather to be a doorkeeper in the house of the Lord than to dwell in the tents of wickedness; and", "{SUB} greeted every member and visitor with a radiant smile, a comforting hand, and unmatched hospitality, setting a spirit of order, warmth, and reverence in the house of God; and", "we bow in humble submission to the will of Almighty God, confident that {SUB} now walks through the pearly gates into eternal joy;"], "resolved": ["that the Pastor, Usher Board, Officers, and Members of {CHURCH} offer our heartfelt sympathy and prayers to {FAMILY} during this time of sorrow; and", "that a copy of this Resolution be formally presented to the family and a permanent copy be recorded in the archives of {CHURCH}."]}, {"id": "missionary", "label": "Missionary", "defaultTitle": "Missionary", "defaultPronoun": "she", "defaultScripture": "matt25", "whereas": ["Almighty God, in His infinite wisdom and mercy, has called from earthly mission to eternal reward our beloved {TITLE} {NAME} on {SUNSET}; and", "{TITLE} {NAME} labored tirelessly at {CHURCH} for {YEARS} years as a devoted Missionary—feeding the hungry, clothing the needy, visiting the sick, and sharing the love of Christ beyond the church walls; and", "{POS} compassionate heart, selfless generosity, and fervent prayer life embodied the true ministry of Jesus Christ to both congregation and community; and", "we bow humbly to the sovereign will of God, resting in the promise that they that sow in tears shall reap in joy;"], "resolved": ["that the Pastor, Missionary Society, Officers, and Members of {CHURCH} extend our deepest sympathy and prayerful support to {FAMILY}; and", "that a copy of this Resolution be presented to the family and permanently entered into the official records of {CHURCH}."]}, {"id": "trustee", "label": "Trustee", "defaultTitle": "Trustee", "defaultPronoun": "he", "defaultScripture": "matt25", "whereas": ["our Sovereign Lord, in His infinite wisdom, has called from earthly stewardship to eternal rest our faithful {TITLE} {NAME} on {SUNSET}; and", "{TITLE} {NAME} served {CHURCH} diligently for {YEARS} years on the Trustee Board, guarding the house of the Lord with wisdom, integrity, and faithful stewardship; and", "{SUB} gave generously of {POS} time, talent, and resources, ensuring that God’s sanctuary remained a beacon of excellence and hope in the community; and", "we bow in humble submission to the will of Almighty God, giving thanks for {POS} steadfast service and enduring Christian legacy;"], "resolved": ["that the Pastor, Trustee Board, Officers, and Members of {CHURCH} extend our heartfelt condolences to {FAMILY} during this time of bereavement; and", "that a copy of this Resolution be presented to the bereaved family and permanently preserved in the archives of {CHURCH}."]}, {"id": "sunday_school", "label": "Sunday School Teacher", "defaultTitle": "Sister", "defaultPronoun": "she", "defaultScripture": "2tim4", "whereas": ["Almighty God, in His infinite wisdom, has called from earthly classroom to heavenly glory our dedicated teacher, {TITLE} {NAME}, on {SUNSET}; and", "{TITLE} {NAME} faithfully served {CHURCH} for {YEARS} years as a devoted Sunday School Teacher, planting the incorruptible seed of God’s Word into the hearts of both young and old; and", "{POS} patience, biblical wisdom, and passion for Christian education shaped generations of believers who continue to walk in the light of the Gospel {SUB} taught; and", "we bow humbly to God’s divine will, rejoicing that {POS} faithful lessons live on in every life {SUB} inspired;"], "resolved": ["that the Pastor, Christian Education Ministry, Officers, and Members of {CHURCH} extend our sincere love and condolences to {FAMILY}; and", "that a copy of this Resolution be presented to the family and permanently archived in the records of {CHURCH}."]}, {"id": "church_founder", "label": "Church Founder / Charter Member", "defaultTitle": "Mother", "defaultPronoun": "she", "defaultScripture": "rev14", "whereas": ["our Almighty Father, in His sovereign wisdom, has called home one of the founding pillars of our Zion, {TITLE} {NAME}, on {SUNSET}; and", "{TITLE} {NAME} faithfully walked with {CHURCH} for {YEARS} years as a visionary Founder and Charter Member, praying, sacrificing, and building this house of worship from its earliest beginnings; and", "through every season of growth and trial, {POS} steadfast faith and courageous leadership anchored this church on the solid rock of Jesus Christ; and", "we bow in humble gratitude for {POS} extraordinary life, knowing that the legacy {SUB} built will testify to God’s goodness for generations to come;"], "resolved": ["that the Pastor, Officers, and Entire Congregation of {CHURCH} express our deepest honor and heartfelt sympathy to {FAMILY}; and", "that this official Resolution be presented to the family and enshrined permanently in the founding archives of {CHURCH}."]}, {"id": "beloved_sister", "label": "Beloved Sister / Faithful Member", "defaultTitle": "Sister", "defaultPronoun": "she", "defaultScripture": "john14", "whereas": ["Almighty God, in His infinite wisdom and divine love, has seen fit to call from earthly labor to heavenly rest our beloved {TITLE} {NAME} on {SUNSET}; and", "{TITLE} {NAME} was a faithful and dedicated member of {CHURCH} for {YEARS} years, walking uprightly before the Lord with a gentle heart, a joyful spirit, and sincere love for {POS} church family; and", "{POS} warm smile, kind words, and steadfast presence in worship brought comfort and light to everyone privileged to know {OBJ}; and", "we bow in humble submission to the will of an Almighty God, knowing that earth has no sorrow that Heaven cannot heal;"], "resolved": ["that the Pastor, Officers, and Members of {CHURCH} extend our deepest, heartfelt sympathy and continued prayers to {FAMILY}; and", "that a copy of this Resolution be presented to the family and a permanent copy be retained in the archival records of {CHURCH}."]}, {"id": "beloved_brother", "label": "Beloved Brother / Faithful Member", "defaultTitle": "Brother", "defaultPronoun": "he", "defaultScripture": "psalm23", "whereas": ["Almighty God, in His infinite wisdom and unfailing mercy, has called from earthly toil to eternal rest our beloved {TITLE} {NAME} on {SUNSET}; and", "{TITLE} {NAME} walked faithfully with {CHURCH} for {YEARS} years, demonstrating quiet strength, Christian brotherhood, and a willing spirit whenever a helping hand was needed; and", "{POS} genuine warmth, uplifting humor, and sincere devotion to {POS} family and church community will be deeply missed by all who loved {OBJ}; and", "we bow humbly to the sovereign will of our Heavenly Father, finding peace in the assurance of eternal life through Christ Jesus;"], "resolved": ["that the Pastor, Officers, and Members of {CHURCH} extend our heartfelt condolences and prayers to {FAMILY} during this difficult hour; and", "that a copy of this Resolution be presented to the family and permanently recorded in the archives of {CHURCH}."]}, {"id": "youth_young_adult", "label": "Youth / Young Adult", "defaultTitle": "Beloved", "defaultPronoun": "he", "defaultScripture": "john14", "whereas": ["our Heavenly Father, whose ways are higher than our ways, has gently gathered a precious blossom from our midst into His eternal garden, calling home our beloved {TITLE} {NAME} on {SUNSET}; and", "though {POS} earthly years were brief, {NAME} brightened the halls of {CHURCH} and the lives of all who knew {OBJ} with a radiant smile, vibrant energy, and a loving heart; and", "we hold fast to God’s unchanging hand in this hour of profound grief, trusting that {SUB} is safe in the everlasting arms of Jesus where there is no more pain or sorrow; and", "we lift our eyes unto the hills from whence cometh our help, knowing that the Lord is nigh unto them that are of a broken heart;"], "resolved": ["that the Pastor, Youth Ministry, Officers, and Members of {CHURCH} surround {FAMILY} with our deepest love, comfort, and unceasing prayers; and", "that a copy of this Resolution be presented to the family and preserved in the permanent memory of {CHURCH}."]}, {"id": "veteran", "label": "Military Veteran & Faithful Servant", "defaultTitle": "Brother", "defaultPronoun": "he", "defaultScripture": "2tim4", "whereas": ["Almighty God, the Supreme Commander of Heaven and Earth, has called from earthly duty to eternal peace our honored veteran and beloved {TITLE} {NAME} on {SUNSET}; and", "{TITLE} {NAME} served both {POS} country with honor and courage and {CHURCH} with steadfast faithfulness for {YEARS} years, exemplifying discipline, sacrifice, and integrity; and", "{POS} noble spirit, love for family, and devotion to God stand as an inspiring testimony of a soldier who fought a good fight, finished {POS} course, and kept the faith; and", "we bow in humble submission to the will of Almighty God, saluting a life of honorable service now rewarded with eternal rest;"], "resolved": ["that the Pastor, Officers, and Members of {CHURCH} extend our profound gratitude and deepest sympathy to {FAMILY}; and", "that a copy of this Resolution be presented to the family and permanently retained in the historical records of {CHURCH}."]}, {"id": "family_member", "label": "Beloved Family Member (Non-Member)", "defaultTitle": "Beloved", "defaultPronoun": "she", "defaultScripture": "2cor5", "whereas": ["Almighty God, in His infinite wisdom and tender mercy, has called from earthly life to eternal rest your beloved {NAME} on {SUNSET}; and", "while {NAME} was dearly cherished by {POS} family and community, {SUB} was also deeply loved through the faithful connection of {FAMILY} within our church family at {CHURCH}; and", "we share in your sorrow as one body in Christ—weeping with those who weep—and we celebrate the precious memories, kindness, and love {SUB} left behind; and", "we commend your hearts to the God of all comfort, who promises never to leave you nor forsake you in the valley of the shadow of death;"], "resolved": ["that the Pastor, Officers, and Members of {CHURCH} extend our warmest love, sympathy, and prayerful support to {FAMILY}; and", "that a copy of this Resolution of Sympathy be presented to the bereaved family as a token of our enduring care and Christian fellowship."]}];
+const EXTRA_ROLES = [{"id": "extra_choir", "label": "+ Also served in the Choir", "clause": "furthermore, {SUB} lifted {POS} voice faithfully in the Sanctuary Choir, filling the house of God with joyful praise and inspiring the congregation through song; and"}, {"id": "extra_usher", "label": "+ Also served on the Usher Board", "clause": "furthermore, {SUB} served faithfully on the Usher Board, greeting every worshiper at the door with warmth, dignity, and a servant’s smile; and"}, {"id": "extra_missionary", "label": "+ Also served in Missions / Outreach", "clause": "furthermore, {SUB} worked compassionately in the Missionary and Outreach Ministry, extending Christ’s love to the sick, shut-in, and families in need; and"}, {"id": "extra_sunday", "label": "+ Also served in Sunday School / Youth", "clause": "furthermore, {SUB} poured wisdom and encouragement into the Sunday School and Youth Ministry, mentoring the next generation in the ways of the Lord; and"}];
+const SCRIPTURES = [{"id": "matt25", "ref": "Matthew 25:21 (KJV)", "text": "His lord said unto him, Well done, thou good and faithful servant: thou hast been faithful over a few things, I will make thee ruler over many things: enter thou into the joy of thy lord."}, {"id": "prov31", "ref": "Proverbs 31:28–29 (KJV)", "text": "Her children arise up, and call her blessed; her husband also, and he praiseth her. Many daughters have done virtuously, but thou excellest them all."}, {"id": "2tim4", "ref": "2 Timothy 4:7 (KJV)", "text": "I have fought a good fight, I have finished my course, I have kept the faith."}, {"id": "rev14", "ref": "Revelation 14:13 (KJV)", "text": "Blessed are the dead which die in the Lord from henceforth: Yea, saith the Spirit, that they may rest from their labours; and their works do follow them."}, {"id": "john14", "ref": "John 14:1–2 (KJV)", "text": "Let not your heart be troubled: ye believe in God, believe also in me. In my Father’s house are many mansions: I go to prepare a place for you."}, {"id": "psalm23", "ref": "Psalm 23:1, 4 (KJV)", "text": "The LORD is my shepherd; I shall not want. Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me."}, {"id": "2cor5", "ref": "2 Corinthians 5:8 (KJV)", "text": "We are confident, I say, and willing rather to be absent from the body, and to be present with the Lord."}, {"id": "psalm84", "ref": "Psalm 84:10 (KJV)", "text": "I had rather be a doorkeeper in the house of my God, than to dwell in the tents of wickedness."}, {"id": "psalm116", "ref": "Psalm 116:15 (KJV)", "text": "Precious in the sight of the LORD is the death of his saints."}, {"id": "isa41", "ref": "Isaiah 41:10 (KJV)", "text": "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee."}];
+const BORDER_STYLES = [{"id": "royal-filigree", "name": "Royal Filigree & Dove", "emblem": "dove"}, {"id": "cathedral-arch", "name": "Cathedral Arch & Cross", "emblem": "cross"}, {"id": "victorian-scroll", "name": "Victorian Corner Scrolls", "emblem": "dove"}, {"id": "double-bevel", "name": "Classic Double Bevel", "emblem": "cross"}, {"id": "botanical-laurel", "name": "Sacred Laurel Wreath", "emblem": "dove"}, {"id": "art-deco-step", "name": "Art-Deco Sanctuary", "emblem": "cross"}, {"id": "celestial-rays", "name": "Heavenly Starburst", "emblem": "dove"}, {"id": "stained-glass", "name": "Stained-Glass Lattice", "emblem": "cross"}, {"id": "vintage-ribbon", "name": "Ceremonial Rosettes", "emblem": "dove"}, {"id": "ornate-medallion", "name": "Scalloped Medallion", "emblem": "cross"}, {"id": "minimal-hairline", "name": "Modern Hairline Frame", "emblem": "dove"}, {"id": "celtic-knot", "name": "Corner Cross Filigree", "emblem": "cross"}];
+const COLOR_PRESETS = [{"id": "royal-purple", "name": "Royal Purple & Gold", "borderPrimary": "#3B1954", "borderAccent": "#C59B3B", "paperBg": "#FCF9F2", "headingColor": "#3B1954", "bodyColor": "#23192B"}, {"id": "burgundy-gold", "name": "Burgundy & Gold", "borderPrimary": "#6B1D2F", "borderAccent": "#C59B3B", "paperBg": "#FCF9F5", "headingColor": "#6B1D2F", "bodyColor": "#28171C"}, {"id": "midnight-navy", "name": "Midnight Navy & Gold", "borderPrimary": "#1B2A44", "borderAccent": "#C59B3B", "paperBg": "#FAFBFD", "headingColor": "#1B2A44", "bodyColor": "#182130"}, {"id": "ivory-dove", "name": "Ivory & Antique Gold", "borderPrimary": "#6E4F1D", "borderAccent": "#C59B3B", "paperBg": "#FBF7EE", "headingColor": "#5C4321", "bodyColor": "#292017"}, {"id": "emerald-brass", "name": "Emerald & Brass", "borderPrimary": "#1D4A3A", "borderAccent": "#C2963A", "paperBg": "#F9FBF8", "headingColor": "#1D4A3A", "bodyColor": "#182620"}, {"id": "white-inksaver", "name": "White Linen (Ink-Saver)", "borderPrimary": "#2C2826", "borderAccent": "#B58D38", "paperBg": "#FFFFFF", "headingColor": "#2C2826", "bodyColor": "#1D1B1A"}];
+const FONT_PAIRINGS = [{"id": "cinzel-cormorant", "name": "Royal Sanctuary (Cinzel + Cormorant)", "display": "'Cinzel', Georgia, serif", "body": "'Cormorant Garamond', Georgia, serif", "nameFont": "'Cormorant Garamond', Georgia, serif"}, {"id": "playfair-lora", "name": "Editorial Dignity (Playfair + Lora)", "display": "'Playfair Display', Georgia, serif", "body": "'Lora', Georgia, serif", "nameFont": "'Playfair Display', Georgia, serif"}, {"id": "vibes-garamond", "name": "Calligraphy Script (Great Vibes + EB Garamond)", "display": "'Cinzel', Georgia, serif", "body": "'EB Garamond', Georgia, serif", "nameFont": "'Great Vibes', cursive"}, {"id": "baskerville-crimson", "name": "Traditional Pulpit (Baskerville + Crimson)", "display": "'Libre Baskerville', Georgia, serif", "body": "'Crimson Pro', Georgia, serif", "nameFont": "'Libre Baskerville', Georgia, serif"}, {"id": "alex-cormorant", "name": "Heirloom Script (Alex Brush + Cormorant)", "display": "'Cinzel', Georgia, serif", "body": "'Cormorant Garamond', Georgia, serif", "nameFont": "'Alex Brush', cursive"}, {"id": "georgia-classic", "name": "Classic Print (Georgia Serif)", "display": "Georgia, serif", "body": "Georgia, serif", "nameFont": "Georgia, serif"}];
+const INNER_LAYOUTS = [{"id": "classic-centered", "name": "1. Classic Centered Sanctuary", "desc": "Traditional centered header, portrait beside honoree name, justified WHEREAS body"}, {"id": "portrait-top", "name": "2. Regal Top-Portrait Crown", "desc": "Centered gold-halo portrait at top crown, centered honoree banner, formal body"}, {"id": "sidebar-memorial", "name": "3. Memorial Accent Sidebar", "desc": "Left tinted sanctuary panel (portrait, dates & scripture) + right resolution body"}, {"id": "two-column-pulpit", "name": "4. Two-Column Pulpit Broadsheet", "desc": "Crisp balanced 2-column WHEREAS/RESOLVED layout for longer tributes"}, {"id": "modern-plaque", "name": "5. Framed Presentation Plaque", "desc": "Tinted scripture ribbon banner, elevated ceremonial plaque header & seal footer"}];
+
+const LS_KEY = "zeloura_church_resolution_v2";
+const DB_NAME = "ZelouraResolutionStudioV2";
+const STORE_NAME = "studioData";
+
+function defaultSettings() {
+  return {
+    appName: "Church Resolution & Memorial Builder",
+    appKicker: "ZELOURA SANCTUARY STUDIO",
+    appCrest: "Z",
+    uiColor: "#3B1954",
+    uiDark: "#280F3B",
+    defaultChurch: "New Hope Missionary Baptist Church",
+    defaultAddress: "418 Grace Avenue • Atlanta, Georgia",
+    defaultPastor: "Rev. Dr. Marcus L. Vance",
+    defaultClerk: "Sister Dorothy M. Brooks"
+  };
+}
+
+function defaultDoc(s = defaultSettings()) {
+  return {
+    id: "res_" + Date.now(),
+    docMode: "resolution",
+    paperSize: "letter",
+    roleId: "church_mother",
+    extraRoles: [],
+    pronoun: "she",
+    title: "Mother",
+    fullName: "Evelyn Grace Holloway",
+    years: "42",
+    sunrise: "April 14, 1941",
+    sunset: "December 18, 2026",
+    familyLine: "her devoted children, grandchildren, great-grandchildren, and loving family",
+    churchName: s.defaultChurch,
+    churchAddress: s.defaultAddress,
+    adoptedDate: "28th day of December, 2026",
+    sig1Name: s.defaultPastor,
+    sig1Role: "Senior Pastor",
+    sig2Name: s.defaultClerk,
+    sig2Role: "Church Clerk",
+    sig3Name: "",
+    sig3Role: "Chairman of Deacons",
+    borderStyle: "royal-filigree",
+    borderPrimary: "#3B1954",
+    borderAccent: "#C59B3B",
+    paperBg: "#FCF9F2",
+    headingColor: "#3B1954",
+    bodyColor: "#23192B",
+    fontPairing: "cinzel-cormorant",
+    innerLayout: "classic-centered",
+    scriptureId: "prov31",
+    customScripture: "",
+    customScriptureRef: "",
+    showPhoto: true,
+    photoShape: "oval",
+    photoData: "",
+    logoData: "",
+    showSeal: true,
+    fontPx: 13.2,
+    customWording: false,
+    whereasText: "",
+    resolvedText: "",
+    closingLine: "Prayerfully and Humbly Submitted,"
+  };
+}
+
+let settings = defaultSettings();
+let doc = defaultDoc(settings);
+let savedFolder = [];
+let editorStep = 1;
+let folderSearch = "";
+
+// ==========================================================================
+// DUAL-LAYER ZERO-DATA-LOSS PERSISTENCE
+// ==========================================================================
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject();
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject();
+  });
+}
+
+async function loadAll() {
+  if (IS_DEMO) {
+    document.getElementById("demoBanner").style.display = "flex";
+    applyBranding();
+    renderEditor();
+    renderSheet();
+    return;
+  }
+  let saved = null;
+  try {
+    const db = await openIDB();
+    saved = await new Promise(res => {
+      const r = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get("state");
+      r.onsuccess = () => res(r.result || null);
+      r.onerror = () => res(null);
+    });
+  } catch (e) {}
+  if (!saved) {
+    try { const raw = localStorage.getItem(LS_KEY); if (raw) saved = JSON.parse(raw); } catch (e) {}
+  }
+  if (saved) {
+    if (saved.settings) settings = Object.assign(defaultSettings(), saved.settings);
+    if (saved.doc) doc = Object.assign(defaultDoc(settings), saved.doc);
+    if (Array.isArray(saved.savedFolder)) savedFolder = saved.savedFolder;
+  }
+  applyBranding();
+  renderEditor();
+  renderSheet();
+}
+
+async function persistAll() {
+  updateFolderBadge();
+  if (IS_DEMO) return;
+  const payload = { settings, doc, savedFolder };
+  try { localStorage.setItem(LS_KEY, JSON.stringify(payload)); } catch (e) {}
+  try {
+    const db = await openIDB();
+    db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).put(payload, "state");
+  } catch (e) {}
+}
+
+function applyBranding() {
+  document.getElementById("brandName").textContent = settings.appName || "Church Resolution Builder";
+  document.getElementById("brandKicker").textContent = settings.appKicker || "SANCTUARY STUDIO";
+  document.getElementById("brandCrest").textContent = (settings.appCrest || "Z").slice(0, 2).toUpperCase();
+  document.title = `${settings.appKicker} — ${settings.appName}`;
+  document.documentElement.style.setProperty("--ui-primary", settings.uiColor || "#3B1954");
+  document.documentElement.style.setProperty("--ui-primary-dark", settings.uiDark || "#280F3B");
+  updateFolderBadge();
+}
+
+function updateFolderBadge() {
+  const btn = document.getElementById("folderBtn");
+  if (btn) btn.textContent = `📁 Saved (${savedFolder.length})`;
+}
+
+function quickStudioTheme(uiC, uiD, presetId, dotId) {
+  settings.uiColor = uiC;
+  settings.uiDark = uiD;
+  applyBranding();
+  applyColorPreset(presetId);
+  document.querySelectorAll(".tdot").forEach(d => d.classList.remove("active"));
+  const el = document.getElementById(dotId);
+  if (el) el.classList.add("active");
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// ==========================================================================
+// SMART AUTO-PRONOUN & ROLE WORDING ENGINE
+// ==========================================================================
+function getPronouns() {
+  if (doc.pronoun === "he") return { SUB: "he", OBJ: "him", POS: "his" };
+  if (doc.pronoun === "they") return { SUB: "they", OBJ: "them", POS: "their" };
+  return { SUB: "she", OBJ: "her", POS: "her" };
+}
+
+function fillTokens(str) {
+  const p = getPronouns();
+  const first = (doc.fullName || "").trim().split(/\s+/)[0] || "Beloved";
+  return str
+    .replaceAll("{TITLE}", doc.title || "")
+    .replaceAll("{NAME}", doc.fullName || "[Full Name]")
+    .replaceAll("{FIRST}", first)
+    .replaceAll("{CHURCH}", doc.churchName || "[Church Name]")
+    .replaceAll("{YEARS}", doc.years || "many")
+    .replaceAll("{SUNSET}", doc.sunset || "[Date]")
+    .replaceAll("{FAMILY}", doc.familyLine || "the bereaved family")
+    .replaceAll("{SUB}", p.SUB)
+    .replaceAll("{OBJ}", p.OBJ)
+    .replaceAll("{POS}", p.POS)
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getComputedClauses() {
+  if (doc.customWording && doc.whereasText.trim()) {
+    return {
+      whereas: doc.whereasText.split(/\n+/).map(s => s.trim()).filter(Boolean),
+      resolved: doc.resolvedText.split(/\n+/).map(s => s.trim()).filter(Boolean)
+    };
+  }
+  const preset = ROLE_PRESETS.find(r => r.id === doc.roleId) || ROLE_PRESETS[0];
+  const wList = preset.whereas.map(fillTokens);
+  (doc.extraRoles || []).forEach(eid => {
+    const ex = EXTRA_ROLES.find(x => x.id === eid);
+    if (ex) wList.splice(wList.length - 1, 0, fillTokens(ex.clause));
+  });
+  const rList = preset.resolved.map(fillTokens);
+  return { whereas: wList, resolved: rList };
+}
+
+function selectRole(roleId) {
+  const preset = ROLE_PRESETS.find(r => r.id === roleId);
+  if (!preset) return;
+  doc.roleId = roleId;
+  doc.title = preset.defaultTitle;
+  doc.pronoun = preset.defaultPronoun;
+  doc.scriptureId = preset.defaultScripture;
+  doc.customWording = false;
+  persistAll(); renderEditor(); renderSheet();
+  toast(`Loaded "${preset.label}" template!`);
+}
+
+function toggleExtraRole(eid) {
+  doc.customWording = false;
+  const idx = doc.extraRoles.indexOf(eid);
+  if (idx >= 0) doc.extraRoles.splice(idx, 1); else doc.extraRoles.push(eid);
+  persistAll(); renderSheet(); autoCheckFit();
+}
+
+function updateField(key, val, rerenderEd = false) {
+  doc[key] = val;
+  persistAll();
+  if (rerenderEd) renderEditor();
+  renderSheet();
+}
+
+function applyColorPreset(pid) {
+  const cp = COLOR_PRESETS.find(x => x.id === pid);
+  if (!cp) return;
+  doc.borderPrimary = cp.borderPrimary;
+  doc.borderAccent = cp.borderAccent;
+  doc.paperBg = cp.paperBg;
+  doc.headingColor = cp.headingColor;
+  doc.bodyColor = cp.bodyColor;
+  persistAll(); renderEditor(); renderSheet();
+  toast(`Applied ${cp.name} palette!`);
+}
+
+function setDocMode(mode) {
+  doc.docMode = mode;
+  document.getElementById("modeResBtn").classList.toggle("active", mode === "resolution");
+  document.getElementById("modeProgBtn").classList.toggle("active", mode === "program");
+  document.getElementById("modeGbBtn").classList.toggle("active", mode === "guestbook");
+  document.getElementById("modeTyBtn").classList.toggle("active", mode === "thankyou");
+  persistAll(); renderSheet();
+}
+
+function togglePaperSize() {
+  doc.paperSize = doc.paperSize === "letter" ? "a4" : "letter";
+  document.getElementById("paperToggleBtn").textContent = doc.paperSize === "letter" ? "US Letter" : "A4 Paper";
+  persistAll(); renderSheet();
+}
+
+function setFontScale(v) {
+  doc.fontPx = Number(v);
+  document.getElementById("fontSlider").value = doc.fontPx;
+  persistAll(); renderSheet();
+}
+
+function setEditorStep(s) {
+  editorStep = s;
+  for (let i = 1; i <= 5; i++) document.getElementById("st_" + i).classList.toggle("active", i === s);
+  renderEditor();
+}
+
+// ==========================================================================
+// DIRECT INLINE EDITING SYNC (ON LIVE PREVIEW — ZERO DESIGN BREAK!)
+// ==========================================================================
+function syncInlineField(key, el) {
+  const val = el.innerText.trim();
+  if (key === "honoreeFull") {
+    const parts = val.split(/\s+/);
+    if (parts.length > 1 && ["Mother","Pastor","Deacon","Deaconess","Sister","Brother","First","Rev.","Elder","Trustee","Missionary","Beloved"].includes(parts[0])) {
+      doc.title = parts[0] === "First" && parts[1] === "Lady" ? "First Lady" : parts[0];
+      doc.fullName = parts[0] === "First" && parts[1] === "Lady" ? parts.slice(2).join(" ") : parts.slice(1).join(" ");
+    } else {
+      doc.title = "";
+      doc.fullName = val;
+    }
+  } else {
+    doc[key] = val;
+  }
+  persistAll();
+  autoCheckFit();
+}
+
+function syncInlineClause(type, idx, el) {
+  const comp = getComputedClauses();
+  const wArr = [...comp.whereas];
+  const rArr = [...comp.resolved];
+  const clean = el.innerText.replace(/^(WHEREAS,|NOW,\s*THEREFORE,\s*BE\s*IT\s*RESOLVED,|BE\s*IT\s*FURTHER\s*RESOLVED,)\s*/i, "").trim();
+  if (type === "w") wArr[idx] = clean;
+  else rArr[idx] = clean;
+  doc.customWording = true;
+  doc.whereasText = wArr.join("\n\n");
+  doc.resolvedText = rArr.join("\n\n");
+  persistAll();
+  autoCheckFit();
+}
+
+// ==========================================================================
+// LEFT 5-TAB GUIDED EDITOR
+// ==========================================================================
+function renderEditor() {
+  const el = document.getElementById("editorBody");
+  if (editorStep === 1) {
+    el.innerHTML = `
+      <div class="sec-title">1. Black Church Role (16 Authentic Presets)</div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Role Template</label>
+          <select class="input" onchange="selectRole(this.value)">
+            ${ROLE_PRESETS.map(r => `<option value="${r.id}" ${doc.roleId===r.id?'selected':''}>${esc(r.label)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>Auto-Pronouns</label>
+          <select class="input" onchange="updateField('pronoun', this.value)">
+            <option value="she" ${doc.pronoun==='she'?'selected':''}>She / Her</option>
+            <option value="he" ${doc.pronoun==='he'?'selected':''}>He / Him</option>
+            <option value="they" ${doc.pronoun==='they'?'selected':''}>They / Their</option>
+          </select>
+        </div>
+        <div class="field"><label>Honorific Title</label><input class="input" value="${esc(doc.title)}" oninput="updateField('title', this.value)"></div>
+        <div class="field full"><label>Full Name of Honoree</label><input class="input" value="${esc(doc.fullName)}" oninput="updateField('fullName', this.value)"></div>
+        <div class="field"><label>Sunrise (Birth)</label><input class="input" value="${esc(doc.sunrise)}" oninput="updateField('sunrise', this.value)"></div>
+        <div class="field"><label>Sunset (Passing)</label><input class="input" value="${esc(doc.sunset)}" oninput="updateField('sunset', this.value)"></div>
+        <div class="field"><label>Years of Service</label><input class="input" value="${esc(doc.years)}" oninput="updateField('years', this.value)"></div>
+        <div class="field full"><label>Surviving Family Line</label><input class="input" value="${esc(doc.familyLine)}" oninput="updateField('familyLine', this.value)"></div>
+      </div>
+
+      <div class="sec-title">Portrait Photo &amp; Multi-Role Stacker</div>
+      <label class="check-row"><input type="checkbox" ${doc.showPhoto?'checked':''} onchange="updateField('showPhoto', this.checked, true)"> <span>Show Gold-Framed Honoree Portrait</span></label>
+      ${doc.showPhoto ? `<div style="display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
+        <input type="file" id="photoFile" accept="image/*" style="display:none;" onchange="handleImgUpload(event,'photoData')">
+        <button class="btn btn-royal btn-sm" onclick="document.getElementById('photoFile').click()">Upload Photo</button>
+        <button class="btn btn-soft btn-sm" onclick="updateField('photoShape', doc.photoShape==='oval'?'circle':'oval', true)">Shape: ${doc.photoShape==='oval'?'Oval':'Circle'}</button>
+        ${doc.photoData ? `<button class="btn btn-soft btn-sm" onclick="updateField('photoData','', true)">Remove</button>` : ''}
+      </div>` : ''}
+      ${EXTRA_ROLES.map(ex => `<label class="check-row"><input type="checkbox" ${doc.extraRoles.includes(ex.id)?'checked':''} onchange="toggleExtraRole('${ex.id}')"><span>${esc(ex.label)}</span></label>`).join("")}
+      <div style="margin-top:14px;text-align:right;"><button class="btn btn-royal btn-sm" onclick="setEditorStep(2)">Next: Church &amp; Signatures →</button></div>
+    `;
+  } else if (editorStep === 2) {
+    el.innerHTML = `
+      <div class="sec-title">2. Church Information &amp; Logo</div>
+      <div class="form-grid">
+        <div class="field full"><label>Church Name</label><input class="input" value="${esc(doc.churchName)}" oninput="updateField('churchName', this.value)"></div>
+        <div class="field full"><label>Church Address / City &amp; State</label><input class="input" value="${esc(doc.churchAddress)}" oninput="updateField('churchAddress', this.value)"></div>
+        <div class="field full"><label>Adopted / Service Date</label><input class="input" value="${esc(doc.adoptedDate)}" oninput="updateField('adoptedDate', this.value)"></div>
+        <div class="field full"><label>Closing Line</label><input class="input" value="${esc(doc.closingLine)}" oninput="updateField('closingLine', this.value)"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;">
+        <input type="file" id="logoFile" accept="image/*" style="display:none;" onchange="handleImgUpload(event,'logoData')">
+        <button class="btn btn-soft btn-sm" onclick="document.getElementById('logoFile').click()">Upload Church Logo</button>
+        ${doc.logoData ? `<button class="btn btn-soft btn-sm" onclick="updateField('logoData','', true)">Remove Logo</button>` : ''}
+      </div>
+      <label class="check-row"><input type="checkbox" ${doc.showSeal?'checked':''} onchange="updateField('showSeal', this.checked)"> <span>Show Official Gold Foil Church Seal</span></label>
+
+      <div class="sec-title">Official Signatures (Up to 3)</div>
+      <div class="form-grid">
+        <div class="field"><label>Signature 1 Name</label><input class="input" value="${esc(doc.sig1Name)}" oninput="updateField('sig1Name', this.value)"></div>
+        <div class="field"><label>Signature 1 Title</label><input class="input" value="${esc(doc.sig1Role)}" oninput="updateField('sig1Role', this.value)"></div>
+        <div class="field"><label>Signature 2 Name</label><input class="input" value="${esc(doc.sig2Name)}" oninput="updateField('sig2Name', this.value)"></div>
+        <div class="field"><label>Signature 2 Title</label><input class="input" value="${esc(doc.sig2Role)}" oninput="updateField('sig2Role', this.value)"></div>
+        <div class="field"><label>Signature 3 (Optional)</label><input class="input" value="${esc(doc.sig3Name)}" oninput="updateField('sig3Name', this.value)"></div>
+        <div class="field"><label>Signature 3 Title</label><input class="input" value="${esc(doc.sig3Role)}" oninput="updateField('sig3Role', this.value)"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;justify-content:space-between;">
+        <button class="btn btn-soft btn-sm" onclick="setEditorStep(1)">← Back</button>
+        <button class="btn btn-royal btn-sm" onclick="setEditorStep(3)">Next: 12 Borders &amp; Colors →</button>
+      </div>
+    `;
+  } else if (editorStep === 3) {
+    el.innerHTML = `
+      <div class="sec-title">3. Border Styles (12 Ornamental Vector Frames)</div>
+      <div class="border-grid">
+        ${BORDER_STYLES.map((b, i) => `
+          <button class="bcard ${doc.borderStyle===b.id?'active':''}" onclick="updateField('borderStyle','${b.id}', true)">
+            <div class="bmini" style="border-color:${doc.borderPrimary};background:${doc.paperBg};">${i+1}</div>
+            <span>${esc(b.name)}</span>
+          </button>`).join("")}
+      </div>
+
+      <div class="sec-title">Quick Color Themes &amp; Custom Border Colors</div>
+      <div class="preset-grid">
+        ${COLOR_PRESETS.map(p => `
+          <button class="pbtn" onclick="applyColorPreset('${p.id}')">
+            <div class="pdot" style="background:linear-gradient(135deg,${p.borderPrimary} 55%,${p.borderAccent} 55%);"></div>
+            <span>${esc(p.name.split(' ')[0])}</span>
+          </button>`).join("")}
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Border Primary Color</label><input class="color-input" type="color" value="${doc.borderPrimary}" oninput="updateField('borderPrimary', this.value)"></div>
+        <div class="field"><label>Border Foil Accent</label><input class="color-input" type="color" value="${doc.borderAccent}" oninput="updateField('borderAccent', this.value)"></div>
+        <div class="field full"><label>Paper Background Tint</label><input class="color-input" type="color" value="${doc.paperBg}" oninput="updateField('paperBg', this.value)"></div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;justify-content:space-between;">
+        <button class="btn btn-soft btn-sm" onclick="setEditorStep(2)">← Back</button>
+        <button class="btn btn-royal btn-sm" onclick="setEditorStep(4)">Next: Fonts &amp; Inner Layouts →</button>
+      </div>
+    `;
+  } else if (editorStep === 4) {
+    el.innerHTML = `
+      <div class="sec-title">4. Typography &amp; Text Colors</div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Ceremonial Font Pairing (6 Styles)</label>
+          <select class="input" onchange="updateField('fontPairing', this.value)">
+            ${FONT_PAIRINGS.map(f => `<option value="${f.id}" ${doc.fontPairing===f.id?'selected':''}>${esc(f.name)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field"><label>Heading &amp; Name Color</label><input class="color-input" type="color" value="${doc.headingColor}" oninput="updateField('headingColor', this.value)"></div>
+        <div class="field"><label>Body Text Color</label><input class="color-input" type="color" value="${doc.bodyColor}" oninput="updateField('bodyColor', this.value)"></div>
+      </div>
+
+      <div class="sec-title">Certificate Inner Design (5 Layouts)</div>
+      ${INNER_LAYOUTS.map(l => `
+        <button class="layout-card ${doc.innerLayout===l.id?'active':''}" onclick="updateField('innerLayout','${l.id}', true)">
+          <div style="font-size:13px;font-weight:800;color:var(--ui-primary);">${esc(l.name)}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(l.desc)}</div>
+        </button>`).join("")}
+
+      <div class="sec-title">KJV Homegoing Scripture</div>
+      <select class="input" onchange="updateField('scriptureId', this.value, true)">
+        ${SCRIPTURES.map(s => `<option value="${s.id}" ${doc.scriptureId===s.id?'selected':''}>${esc(s.ref)}</option>`).join("")}
+        <option value="custom" ${doc.scriptureId==='custom'?'selected':''}>Custom Scripture...</option>
+      </select>
+      ${doc.scriptureId === "custom" ? `
+        <textarea class="input" style="margin-top:8px;" rows="2" placeholder="Enter scripture text..." oninput="updateField('customScripture', this.value)">${esc(doc.customScripture)}</textarea>
+        <input class="input" style="margin-top:6px;" placeholder="Reference (e.g. Psalm 23:1)" value="${esc(doc.customScriptureRef)}" oninput="updateField('customScriptureRef', this.value)">
+      ` : ''}
+
+      <div style="margin-top:14px;display:flex;justify-content:space-between;">
+        <button class="btn btn-soft btn-sm" onclick="setEditorStep(3)">← Back</button>
+        <button class="btn btn-royal btn-sm" onclick="setEditorStep(5)">Next: Wording Editor →</button>
+      </div>
+    `;
+  } else {
+    const comp = getComputedClauses();
+    const wVal = doc.customWording ? doc.whereasText : comp.whereas.join("\n\n");
+    const rVal = doc.customWording ? doc.resolvedText : comp.resolved.join("\n\n");
+    el.innerHTML = `
+      <div class="sec-title">5. Full Wording Editor (Or Click Directly on Preview!)</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:12px;color:var(--muted);">1 paragraph per line • Auto-syncs live</span>
+        <button class="btn btn-soft btn-sm" onclick="doc.customWording=false;persistAll();renderEditor();renderSheet();toast('Restored preset wording!');">Reset to Preset</button>
+      </div>
+      <div class="field full" style="margin-bottom:10px;">
+        <label>WHEREAS Clauses</label>
+        <textarea class="input" rows="8" oninput="enableCustomWording('whereas', this.value)">${esc(wVal)}</textarea>
+      </div>
+      <div class="field full" style="margin-bottom:14px;">
+        <label>BE IT RESOLVED Clauses</label>
+        <textarea class="input" rows="4" oninput="enableCustomWording('resolved', this.value)">${esc(rVal)}</textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-royal btn-sm" onclick="saveToFolder()">📁 Save Certificate to Folder</button>
+        <button class="btn btn-soft btn-sm" onclick="openFolderModal()">Open Saved Folder (${savedFolder.length})</button>
+      </div>
+    `;
+  }
+}
+
+function enableCustomWording(which, val) {
+  if (!doc.customWording) {
+    const comp = getComputedClauses();
+    doc.whereasText = comp.whereas.join("\n\n");
+    doc.resolvedText = comp.resolved.join("\n\n");
+    doc.customWording = true;
+  }
+  if (which === "whereas") doc.whereasText = val; else doc.resolvedText = val;
+  persistAll(); renderSheet();
+}
+
+function handleImgUpload(e, key) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => { doc[key] = ev.target.result; persistAll(); renderEditor(); renderSheet(); toast("Image uploaded!"); };
+  r.readAsDataURL(f);
+}
+
+// ==========================================================================
+// 12 DISTINCT ORNAMENTAL VECTOR SVG BORDERS (SAFE 0.45" PRINT MARGINS)
+// ==========================================================================
+function buildBorderSVG(styleId, p, g, paper, W, H) {
+  const m = 34, m2 = 44;
+  const st = BORDER_STYLES.find(x => x.id === styleId) || BORDER_STYLES[0];
+  let deco = "";
+
+  const quad = pathStr => `
+    <g transform="translate(${m},${m})">${pathStr}</g>
+    <g transform="translate(${W-m},${m}) scale(-1,1)">${pathStr}</g>
+    <g transform="translate(${m},${H-m}) scale(1,-1)">${pathStr}</g>
+    <g transform="translate(${W-m},${H-m}) scale(-1,-1)">${pathStr}</g>`;
+
+  if (styleId === "royal-filigree") {
+    deco = `<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="${p}" stroke-width="4.2"/>
+      <rect x="${m2}" y="${m2}" width="${W-2*m2}" height="${H-2*m2}" fill="none" stroke="${g}" stroke-width="1.8"/>
+      <rect x="${m2+5}" y="${m2+5}" width="${W-2*(m2+5)}" height="${H-2*(m2+5)}" fill="none" stroke="${g}" stroke-width="0.7" opacity="0.65"/>` +
+      quad(`<path d="M0 0 L46 0 C28 5 15 16 10 34 L10 46 L0 46 Z" fill="${p}" opacity="0.93"/><path d="M5 5 L38 5 C23 9 13 19 9 34 L9 38" fill="none" stroke="${g}" stroke-width="1.6"/><circle cx="16" cy="16" r="3.4" fill="${g}"/>`);
+  } else if (styleId === "cathedral-arch") {
+    deco = `<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="${p}" stroke-width="3.2"/>
+      <path d="M${m2} ${H-m2} L${m2} ${m2+36} Q${W/2} ${m2-14} ${W-m2} ${m2+36} L${W-m2} ${H-m2} Z" fill="none" stroke="${g}" stroke-width="2.2"/>
+      <path d="M${m2+6} ${H-m2-6} L${m2+6} ${m2+40} Q${W/2} ${m2-6} ${W-m2-6} ${m2+40} L${W-m2-6} ${H-m2-6} Z" fill="none" stroke="${p}" stroke-width="0.9" opacity="0.6"/>` +
+      quad(`<path d="M0 0 L34 0 L0 34 Z" fill="${p}" opacity="0.88"/><circle cx="11" cy="11" r="2.8" fill="${g}"/>`);
+  } else if (styleId === "victorian-scroll") {
+    deco = `<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="${g}" stroke-width="2.2"/>
+      <rect x="${m+8}" y="${m+8}" width="${W-2*(m+8)}" height="${H-2*(m+8)}" fill="none" stroke="${p}" stroke-width="2.8"/>` +
+      quad(`<path d="M4 4 C28 4 46 18 46 36 C32 34 22 24 22 14 C16 26 26 42 4 46 Z" fill="${p}" opacity="0.9"/><path d="M8 8 C24 8 34 18 34 30" fill="none" stroke="${g}" stroke-width="1.8"/><circle cx="24" cy="24" r="3.5" fill="${g}"/>`);
+  } else if (styleId === "double-bevel") {
+    deco = `<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="${p}" stroke-width="6"/>
+      <rect x="${m+8}" y="${m+8}" width="${W-2*(m+8)}" height="${H-2*(m+8)}" fill="none" stroke="${g}" stroke-width="2.4"/>
+      <rect x="${m+14}" y="${m+14}" width="${W-2*(m+14)}" height="${H-2*(m+14)}" fill="none" stroke="${p}" stroke-width="1"/>` +
+      quad(`<rect x="-2" y="-2" width="22" height="22" fill="${paper}" stroke="${p}" stroke-width="3"/><rect x="3" y="3" width="12" height="12" fill="${g}"/>`);
+  } else if (styleId === "botanical-laurel") {
+    deco = `<rect x="${m+4}" y="${m+4}" width="${W-2*(m+4)}" height="${H-2*(m+4)}" fill="none" stroke="${g}" stroke-width="1.6"/>
+      <rect x="${m2+6}" y="${m2+6}" width="${W-2*(m2+6)}" height="${H-2*(m2+6)}" fill="none" stroke="${p}" stroke-width="1.4" stroke-dasharray="6 4"/>` +
+      quad(`<path d="M4 4 Q28 8 44 26 Q24 22 14 14 Q22 24 26 44 Q8 28 4 4 Z" fill="${p}" opacity="0.88"/><path d="M12 12 Q28 16 36 30" fill="none" stroke="${g}" stroke-width="1.6"/><circle cx="14" cy="14" r="3" fill="${g}"/>`);
+  } else if (styleId === "art-deco-step") {
+    deco = `<path d="M${m+24} ${m} L${W-m-24} ${m} L${W-m-24} ${m+14} L${W-m-10} ${m+14} L${W-m-10} ${m+28} L${W-m} ${m+28} L${W-m} ${H-m-28} L${W-m-10} ${H-m-28} L${W-m-10} ${H-m-14} L${W-m-24} ${H-m-14} L${W-m-24} ${H-m} L${m+24} ${H-m} L${m+24} ${H-m-14} L${m+10} ${H-m-14} L${m+10} ${H-m-28} L${m} ${H-m-28} L${m} ${m+28} L${m+10} ${m+28} L${m+10} ${m+14} L${m+24} ${m+14} Z" fill="none" stroke="${p}" stroke-width="3.5"/>
+      <rect x="${m+16}" y="${m+16}" width="${W-2*(m+16)}" height="${H-2*(m+16)}" fill="none" stroke="${g}" stroke-width="1.6"/>`;
+  } else if (styleId === "celestial-rays") {
+    deco = `<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="${p}" stroke-width="3.2"/>
+      <rect x="${m2}" y="${m2}" width="${W-2*m2}" height="${H-2*m2}" fill="none" stroke="${g}" stroke-width="1.4"/>` +
+      quad(`<path d="M16 4 L19 13 L28 16 L19 19 L16 28 L13 19 L4 16 L13 13 Z" fill="${g}"/><circle cx="16" cy="16" r="14" fill="none" stroke="${p}" stroke-width="1.2" opacity="0.6"/>`);
+  } else if (styleId === "stained-glass") {
+    deco = `<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="${p}" stroke-width="4"/>
+      <rect x="${m+12}" y="${m+12}" width="${W-2*(m+12)}" height="${H-2*(m+12)}" fill="none" stroke="${p}" stroke-width="1.8"/>
+      <rect x="${m+6}" y="${m+6}" width="${W-2*(m+6)}" height="${H-2*(m+6)}" fill="none" stroke="${g}" stroke-width="4" stroke-dasharray="2 12"/>` +
+      quad(`<polygon points="12,0 24,12 12,24 0,12" fill="${p}"/><polygon points="12,4 20,12 12,20 4,12" fill="${g}"/>`);
+  } else if (styleId === "vintage-ribbon") {
+    deco = `<rect x="${m+4}" y="${m+4}" width="${W-2*(m+4)}" height="${H-2*(m+4)}" rx="18" fill="none" stroke="${p}" stroke-width="3.5"/>
+      <rect x="${m2+2}" y="${m2+2}" width="${W-2*(m2+2)}" height="${H-2*(m2+2)}" rx="12" fill="none" stroke="${g}" stroke-width="1.8"/>` +
+      quad(`<circle cx="16" cy="16" r="11" fill="${paper}" stroke="${p}" stroke-width="2.5"/><circle cx="16" cy="16" r="5.5" fill="${g}"/>`);
+  } else if (styleId === "ornate-medallion") {
+    deco = `<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="${p}" stroke-width="2.8"/>
+      <rect x="${m+7}" y="${m+7}" width="${W-2*(m+7)}" height="${H-2*(m+7)}" fill="none" stroke="${g}" stroke-width="2" stroke-dasharray="10 4 2 4"/>
+      <rect x="${m+15}" y="${m+15}" width="${W-2*(m+15)}" height="${H-2*(m+15)}" fill="none" stroke="${p}" stroke-width="1"/>` +
+      quad(`<path d="M0 0 L30 0 A30 30 0 0 1 0 30 Z" fill="${p}"/><circle cx="10" cy="10" r="4" fill="${g}"/>`);
+  } else if (styleId === "minimal-hairline") {
+    deco = `<rect x="${m+6}" y="${m+6}" width="${W-2*(m+6)}" height="${H-2*(m+6)}" fill="none" stroke="${p}" stroke-width="1.8"/>
+      <rect x="${m+13}" y="${m+13}" width="${W-2*(m+13)}" height="${H-2*(m+13)}" fill="none" stroke="${g}" stroke-width="1.2"/>` +
+      quad(`<line x1="6" y1="22" x2="22" y2="6" stroke="${g}" stroke-width="1.6"/>`);
+  } else {
+    // celtic-knot / corner cross filigree
+    deco = `<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="${p}" stroke-width="3.8"/>
+      <rect x="${m2}" y="${m2}" width="${W-2*m2}" height="${H-2*m2}" fill="none" stroke="${g}" stroke-width="1.8"/>` +
+      quad(`<rect x="2" y="2" width="28" height="28" rx="4" fill="${p}"/><path d="M16 7 L16 25 M7 16 L25 16" stroke="${g}" stroke-width="2.6" stroke-linecap="round"/>`);
+  }
+
+  const emblem = st.emblem === "cross"
+    ? `<g transform="translate(${W/2}, ${m+2})"><rect x="-26" y="-12" width="52" height="24" rx="12" fill="${paper}" stroke="${g}" stroke-width="1.5"/><path d="M0 -8 L0 8 M-6 -2 L6 -2" stroke="${p}" stroke-width="2.5" stroke-linecap="round"/></g>`
+    : `<g transform="translate(${W/2}, ${m+2})"><rect x="-30" y="-12" width="60" height="24" rx="12" fill="${paper}" stroke="${g}" stroke-width="1.5"/><path d="M-12 3 C-6 -7 3 -7 12 -3 C6 1 3 5 -4 5 C-8 5 -10 4 -12 3 Z" fill="${p}"/><path d="M-4 -1 C-7 -7 -2 -10 3 -5" fill="none" stroke="${g}" stroke-width="1.4"/></g>`;
+
+  return `<svg class="frame-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${deco}${emblem}</svg>`;
+}
+
+function buildGoldSealSVG(p, g) {
+  return `<svg width="74" height="74" viewBox="0 0 100 100">
+    <defs><radialGradient id="sealG" cx="35%" cy="30%"><stop offset="0%" stop-color="#F7E29D"/><stop offset="55%" stop-color="${g}"/><stop offset="100%" stop-color="#7D5812"/></radialGradient></defs>
+    <circle cx="50" cy="50" r="44" fill="url(#sealG)" stroke="#6B4A0E" stroke-width="2"/>
+    <circle cx="50" cy="50" r="37" fill="none" stroke="#FFF4D0" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+    <path d="M50 28 L50 61 M38 40 L62 40" stroke="${p}" stroke-width="3.6" stroke-linecap="round"/>
+    <text x="50" y="76" text-anchor="middle" fill="${p}" font-family="Cinzel, serif" font-size="7.2" font-weight="700" letter-spacing="1.2">OFFICIAL SEAL</text>
+  </svg>`;
+}
+
+function buildPlaceholderPortraitSVG(p, g) {
+  return `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,${p},#160820);">
+    <circle cx="60" cy="52" r="22" fill="${g}" opacity="0.90"/>
+    <path d="M22 128 C24 94 40 82 60 82 C80 82 96 94 98 128 Z" fill="${g}" opacity="0.82"/>
+  </svg>`;
+}
+
+// ==========================================================================
+// LIVE CERTIFICATE & GUEST BOOK RENDERER (5 INNER LAYOUTS + INLINE EDIT!)
+// ==========================================================================
+function renderSheet() {
+  const sheet = document.getElementById("paperSheet");
+  const isA4 = doc.paperSize === "a4";
+  sheet.classList.toggle("a4", isA4);
+  const W = isA4 ? 794 : 816;
+  const H = isA4 ? 1123 : 1056;
+  const fp = FONT_PAIRINGS.find(x => x.id === doc.fontPairing) || FONT_PAIRINGS[0];
+
+  sheet.style.background = doc.paperBg;
+  sheet.style.color = doc.bodyColor;
+  sheet.style.fontFamily = fp.body;
+
+  const sc = doc.scriptureId === "custom"
+    ? { text: doc.customScripture || "Well done, thou good and faithful servant.", ref: doc.customScriptureRef || "" }
+    : (SCRIPTURES.find(s => s.id === doc.scriptureId) || SCRIPTURES[0]);
+
+  const portraitHTML = doc.showPhoto
+    ? `<div class="portrait-frame ${doc.photoShape==='circle'?'circle':''}" style="border-color:${doc.borderAccent};">${doc.photoData ? `<img src="${doc.photoData}">` : buildPlaceholderPortraitSVG(doc.borderPrimary, doc.borderAccent)}</div>`
+    : "";
+
+  if (doc.docMode === "program") {
+    const orderItems = [
+      ["Processional", "Clergy, Family & Friends"],
+      ["Opening Hymn", "“Precious Lord, Take My Hand”"],
+      ["Scripture Reading (Old & New Testament)", "Psalm 23 & John 14:1–6"],
+      ["Prayer of Comfort", "Associate Minister"],
+      ["Musical Selection", "Sanctuary Choir"],
+      ["Resolutions & Acknowledgments", doc.sig2Name || "Church Clerk"],
+      ["Reflections (2 Minutes Please)", "Family & Church Members"],
+      ["Solo Selection", "“Going Up Yonder”"],
+      ["Words of Comfort / Eulogy", doc.sig1Name || "Senior Pastor"],
+      ["Committal & Benediction", "Officiating Clergy"],
+      ["Recessional", "“When We All Get to Heaven”"]
+    ];
+    sheet.innerHTML = `
+      ${buildBorderSVG(doc.borderStyle, doc.borderPrimary, doc.borderAccent, doc.paperBg, W, H)}
+      <div class="cert-inner">
+        <div class="cert-header">
+          ${doc.logoData ? `<img class="cert-church-logo" src="${doc.logoData}">` : ''}
+          <div class="cert-church-name" contenteditable="true" onblur="syncInlineField('churchName',this)" style="font-family:${fp.display};color:${doc.headingColor};">${esc(doc.churchName)}</div>
+          <div class="cert-church-addr" contenteditable="true" onblur="syncInlineField('churchAddress',this)">${esc(doc.churchAddress)}</div>
+          <div class="cert-top-rule" style="background:${doc.borderAccent};"></div>
+          <div class="cert-kicker" contenteditable="true" style="font-family:${fp.display};color:${doc.borderAccent};">CELEBRATION OF LIFE • ORDER OF SERVICE</div>
+          <div class="honoree-row">
+            ${doc.showPhoto ? `<div class="portrait-frame ${doc.photoShape==='circle'?'circle':''}" style="width:76px;height:${doc.photoShape==='circle'?'76px':'90px'};border-color:${doc.borderAccent};">${doc.photoData ? `<img src="${doc.photoData}">` : buildPlaceholderPortraitSVG(doc.borderPrimary, doc.borderAccent)}</div>` : ''}
+            <div>
+              <div class="honoree-name" contenteditable="true" onblur="syncInlineField('honoreeFull',this)" style="font-family:${fp.nameFont};color:${doc.headingColor};font-size:30px;">${esc((doc.title+' '+doc.fullName).trim())}</div>
+              <div class="honoree-dates">SUNRISE: <span contenteditable="true" onblur="syncInlineField('sunrise',this)">${esc(doc.sunrise)}</span> &nbsp;✦&nbsp; SUNSET: <span contenteditable="true" onblur="syncInlineField('sunset',this)">${esc(doc.sunset)}</span></div>
+            </div>
+          </div>
+          <div class="scripture-box" contenteditable="true">“${esc(sc.text)}” — <strong>${esc(sc.ref)}</strong></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:4px 8px;">
+          ${orderItems.map(([a, b]) => `
+            <div style="display:flex;align-items:baseline;gap:10px;font-size:14.5px;border-bottom:1px dotted ${doc.borderAccent}66;padding-bottom:5px;">
+              <strong contenteditable="true" style="color:${doc.headingColor};font-family:${fp.display};font-size:12.5px;letter-spacing:0.04em;">${esc(a)}</strong>
+              <span style="flex:1;"></span>
+              <span contenteditable="true" style="font-style:italic;text-align:right;">${esc(b)}</span>
+            </div>`).join("")}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:10px;border-top:1.5px solid ${doc.borderAccent}88;font-size:12.5px;">
+          <div>
+            <div style="font-family:${fp.display};font-weight:700;color:${doc.headingColor};font-size:11px;letter-spacing:0.08em;">ACTIVE PALLBEARERS</div>
+            <div contenteditable="true" style="margin-top:3px;">Deacons, Family Members &amp; Friends of ${esc(doc.fullName)}</div>
+          </div>
+          <div>
+            <div style="font-family:${fp.display};font-weight:700;color:${doc.headingColor};font-size:11px;letter-spacing:0.08em;">INTERMENT &amp; REPAST</div>
+            <div contenteditable="true" style="margin-top:3px;">Fellowship Hall immediately following service • ${esc(doc.adoptedDate)}</div>
+          </div>
+        </div>
+      </div>`;
+    scaleSheetResponsive();
+    document.getElementById("fitStatus").className = "fit-pill";
+    document.getElementById("fitStatus").textContent = "✓ Order of Service Program Ready to Print";
+    return;
+  }
+
+  if (doc.docMode === "thankyou") {
+    const tyCard = idx => `
+      <div style="position:relative;flex:1;border:2.5px solid ${doc.borderPrimary};border-radius:10px;padding:24px 36px;display:flex;flex-direction:column;justify-content:space-between;background:${doc.paperBg};outline:1.5px solid ${doc.borderAccent};outline-offset:-8px;">
+        <div style="text-align:center;">
+          <div style="font-family:${fp.display};font-size:11px;letter-spacing:0.2em;color:${doc.borderAccent};font-weight:700;" contenteditable="true">ACKNOWLEDGMENT OF GRATITUDE</div>
+          <div style="font-family:${fp.nameFont};font-size:32px;font-weight:700;color:${doc.headingColor};margin-top:4px;" contenteditable="true">With Heartfelt Thanks</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:22px;margin:10px 0;">
+          ${doc.showPhoto ? `<div class="portrait-frame ${doc.photoShape==='circle'?'circle':''}" style="width:82px;height:${doc.photoShape==='circle'?'82px':'98px'};border-color:${doc.borderAccent};">${doc.photoData ? `<img src="${doc.photoData}">` : buildPlaceholderPortraitSVG(doc.borderPrimary, doc.borderAccent)}</div>` : ''}
+          <div style="flex:1;font-size:15px;line-height:1.48;text-align:left;" contenteditable="true">
+            The family of <strong>${esc((doc.title+' '+doc.fullName).trim())}</strong> wishes to express our deepest gratitude for your comforting prayers, floral tributes, phone calls, and every act of kindness shown during our time of bereavement. May God richly bless you for lifting us in love.
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid ${doc.borderAccent}66;padding-top:10px;font-size:12.5px;">
+          <span contenteditable="true" style="font-style:italic;color:${doc.headingColor};">— The Family of ${esc(doc.fullName)}</span>
+          <span contenteditable="true" style="font-family:${fp.display};font-size:10.5px;color:${doc.borderAccent};font-weight:700;">${esc(doc.churchName)}</span>
+        </div>
+      </div>`;
+    sheet.innerHTML = `
+      <div style="position:absolute;inset:42px 54px;display:flex;flex-direction:column;gap:0;">
+        ${tyCard(1)}
+        <div style="height:36px;display:flex;align-items:center;justify-content:center;gap:10px;color:#8E8296;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:0.12em;">
+          <span style="flex:1;border-top:1.5px dashed #B8A8C2;"></span>
+          <span>✂ CUT ALONG CENTER LINE (2-UP 5×7" THANK YOU CARDS)</span>
+          <span style="flex:1;border-top:1.5px dashed #B8A8C2;"></span>
+        </div>
+        ${tyCard(2)}
+      </div>`;
+    scaleSheetResponsive();
+    document.getElementById("fitStatus").className = "fit-pill";
+    document.getElementById("fitStatus").textContent = '✓ 2-Up 5×7" Thank You Cards Ready to Print & Cut';
+    return;
+  }
+
+  if (doc.docMode === "guestbook") {
+    const rows = Array.from({length: 13}, () => `<tr><td style="width:26%;"></td><td style="width:22%;"></td><td style="width:52%;"></td></tr>`).join("");
+    sheet.innerHTML = `
+      ${buildBorderSVG(doc.borderStyle, doc.borderPrimary, doc.borderAccent, doc.paperBg, W, H)}
+      <div class="cert-inner">
+        <div class="cert-header">
+          ${doc.logoData ? `<img class="cert-church-logo" src="${doc.logoData}">` : ''}
+          <div class="cert-church-name" contenteditable="true" onblur="syncInlineField('churchName',this)" style="font-family:${fp.display};color:${doc.headingColor};">${esc(doc.churchName)}</div>
+          <div class="cert-top-rule" style="background:${doc.borderAccent};"></div>
+          <div class="cert-kicker" contenteditable="true" style="font-family:${fp.display};color:${doc.borderAccent};">IN LOVING MEMORY • HOMEGOING GUEST REGISTER</div>
+          <div class="honoree-row">
+            ${doc.showPhoto ? `<div class="portrait-frame ${doc.photoShape==='circle'?'circle':''}" style="width:72px;height:${doc.photoShape==='circle'?'72px':'86px'};border-color:${doc.borderAccent};">${doc.photoData ? `<img src="${doc.photoData}">` : buildPlaceholderPortraitSVG(doc.borderPrimary, doc.borderAccent)}</div>` : ''}
+            <div>
+              <div class="honoree-name" contenteditable="true" onblur="syncInlineField('honoreeFull',this)" style="font-family:${fp.nameFont};color:${doc.headingColor};font-size:30px;">${esc((doc.title+' '+doc.fullName).trim())}</div>
+              <div class="honoree-dates">SUNRISE: <span contenteditable="true" onblur="syncInlineField('sunrise',this)">${esc(doc.sunrise)}</span> &nbsp;✦&nbsp; SUNSET: <span contenteditable="true" onblur="syncInlineField('sunset',this)">${esc(doc.sunset)}</span></div>
+            </div>
+          </div>
+          <div class="scripture-box" contenteditable="true">“${esc(sc.text)}” — <strong>${esc(sc.ref)}</strong></div>
+        </div>
+        <div style="flex:1;">
+          <table class="gb-table">
+            <thead><tr style="font-family:${fp.display};color:${doc.headingColor};"><th contenteditable="true">Guest Name</th><th contenteditable="true">Relationship / City</th><th contenteditable="true">Condolence or Cherished Memory</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="adopted-line" contenteditable="true" style="color:${doc.headingColor};">Homegoing Service • ${esc(doc.churchName)} • ${esc(doc.adoptedDate)}</div>
+      </div>`;
+    scaleSheetResponsive();
+    document.getElementById("fitStatus").className = "fit-pill";
+    document.getElementById("fitStatus").textContent = '✓ Matching Guest Book Ready to Print';
+    return;
+  }
+
+  const { whereas, resolved } = getComputedClauses();
+  const clausesHTML = [
+    ...whereas.map((txt, i) => `<p class="res-p" contenteditable="true" onblur="syncInlineClause('w',${i},this)" style="font-size:${doc.fontPx}px;"><span class="res-lead" style="font-family:${fp.display};color:${doc.headingColor};">WHEREAS,</span> ${esc(txt)}</p>`),
+    ...resolved.map((txt, i) => `<p class="res-p" contenteditable="true" onblur="syncInlineClause('r',${i},this)" style="font-size:${doc.fontPx}px;"><span class="res-lead" style="font-family:${fp.display};color:${doc.headingColor};">${i===0?'NOW, THEREFORE, BE IT RESOLVED,':'BE IT FURTHER RESOLVED,'}</span> ${esc(txt)}</p>`)
+  ].join("");
+
+  const footerHTML = `
+    <div class="cert-footer">
+      <div class="humbly-line" contenteditable="true" onblur="syncInlineField('closingLine',this)" style="color:${doc.headingColor};">${esc(doc.closingLine)}</div>
+      <div class="sig-row">
+        <div class="sig-col">
+          <div class="sig-line"></div>
+          <div class="sig-name" contenteditable="true" onblur="syncInlineField('sig1Name',this)">${esc(doc.sig1Name)}</div>
+          <div class="sig-role" contenteditable="true" onblur="syncInlineField('sig1Role',this)">${esc(doc.sig1Role)}</div>
+        </div>
+        ${doc.showSeal ? `<div class="seal-wrap">${buildGoldSealSVG(doc.borderPrimary, doc.borderAccent)}</div>` : ''}
+        <div class="sig-col">
+          <div class="sig-line"></div>
+          <div class="sig-name" contenteditable="true" onblur="syncInlineField('sig2Name',this)">${esc(doc.sig2Name)}</div>
+          <div class="sig-role" contenteditable="true" onblur="syncInlineField('sig2Role',this)">${esc(doc.sig2Role)}</div>
+        </div>
+        ${doc.sig3Name.trim() ? `<div class="sig-col">
+          <div class="sig-line"></div>
+          <div class="sig-name" contenteditable="true" onblur="syncInlineField('sig3Name',this)">${esc(doc.sig3Name)}</div>
+          <div class="sig-role" contenteditable="true" onblur="syncInlineField('sig3Role',this)">${esc(doc.sig3Role)}</div>
+        </div>` : ''}
+      </div>
+      <div class="adopted-line" style="color:${doc.headingColor};">Adopted this <span contenteditable="true" onblur="syncInlineField('adoptedDate',this)">${esc(doc.adoptedDate)}</span> • ${esc(doc.churchName)}</div>
+    </div>`;
+
+  let innerHTML = "";
+  const isScriptName = doc.fontPairing === "vibes-garamond" || doc.fontPairing === "alex-cormorant";
+  const nameSize = isScriptName ? "42px" : "31px";
+
+  if (doc.innerLayout === "portrait-top") {
+    innerHTML = `
+      <div class="cert-header">
+        ${doc.logoData ? `<img class="cert-church-logo" src="${doc.logoData}">` : ''}
+        <div class="cert-church-name" contenteditable="true" onblur="syncInlineField('churchName',this)" style="font-family:${fp.display};color:${doc.headingColor};">${esc(doc.churchName)}</div>
+        <div class="cert-church-addr" contenteditable="true" onblur="syncInlineField('churchAddress',this)">${esc(doc.churchAddress)}</div>
+        <div class="honoree-stack">
+          ${portraitHTML}
+          <div class="cert-kicker" style="font-family:${fp.display};color:${doc.borderAccent};">OFFICIAL CHURCH RESOLUTION OF RESPECT</div>
+          <div class="honoree-name" contenteditable="true" onblur="syncInlineField('honoreeFull',this)" style="font-family:${fp.nameFont};color:${doc.headingColor};font-size:${nameSize};">${esc((doc.title+' '+doc.fullName).trim())}</div>
+          <div class="honoree-dates">SUNRISE: <span contenteditable="true" onblur="syncInlineField('sunrise',this)">${esc(doc.sunrise)}</span> &nbsp;✦&nbsp; SUNSET: <span contenteditable="true" onblur="syncInlineField('sunset',this)">${esc(doc.sunset)}</span></div>
+        </div>
+        <div class="scripture-box">“${esc(sc.text)}” — <strong>${esc(sc.ref)}</strong></div>
+      </div>
+      <div class="cert-body" id="certBody">${clausesHTML}</div>
+      ${footerHTML}`;
+  } else if (doc.innerLayout === "sidebar-memorial") {
+    innerHTML = `
+      <div class="cert-header" style="margin-bottom:4px;">
+        <div class="cert-church-name" contenteditable="true" onblur="syncInlineField('churchName',this)" style="font-family:${fp.display};color:${doc.headingColor};">${esc(doc.churchName)}</div>
+        <div class="cert-church-addr" contenteditable="true" onblur="syncInlineField('churchAddress',this)">${esc(doc.churchAddress)}</div>
+        <div class="cert-top-rule" style="background:${doc.borderAccent};width:100%;opacity:0.45;"></div>
+      </div>
+      <div class="sidebar-layout">
+        <div class="side-strip" style="background:${doc.borderPrimary}12;border:1.5px solid ${doc.borderAccent}66;">
+          ${doc.logoData ? `<img class="cert-church-logo" src="${doc.logoData}">` : ''}
+          <div class="cert-kicker" style="font-family:${fp.display};color:${doc.borderAccent};font-size:10.5px;">IN LOVING MEMORY</div>
+          ${portraitHTML}
+          <div class="honoree-name" contenteditable="true" onblur="syncInlineField('honoreeFull',this)" style="font-family:${fp.nameFont};color:${doc.headingColor};font-size:${isScriptName?'34px':'25px'};">${esc((doc.title+' '+doc.fullName).trim())}</div>
+          <div class="honoree-dates" style="line-height:1.6;">SUNRISE<br><span contenteditable="true" onblur="syncInlineField('sunrise',this)">${esc(doc.sunrise)}</span><br>✦<br>SUNSET<br><span contenteditable="true" onblur="syncInlineField('sunset',this)">${esc(doc.sunset)}</span></div>
+          <div style="font-style:italic;font-size:12px;line-height:1.35;padding-top:8px;border-top:1px solid ${doc.borderAccent}66;">“${esc(sc.text)}”<br><strong>${esc(sc.ref)}</strong></div>
+        </div>
+        <div class="cert-body" id="certBody">${clausesHTML}</div>
+      </div>
+      ${footerHTML}`;
+  } else if (doc.innerLayout === "two-column-pulpit") {
+    innerHTML = `
+      <div class="cert-header">
+        ${doc.logoData ? `<img class="cert-church-logo" src="${doc.logoData}">` : ''}
+        <div class="cert-church-name" contenteditable="true" onblur="syncInlineField('churchName',this)" style="font-family:${fp.display};color:${doc.headingColor};">${esc(doc.churchName)}</div>
+        <div class="cert-church-addr" contenteditable="true" onblur="syncInlineField('churchAddress',this)">${esc(doc.churchAddress)}</div>
+        <div class="cert-top-rule" style="background:${doc.borderAccent};"></div>
+        <div class="honoree-row">
+          ${portraitHTML}
+          <div>
+            <div class="cert-kicker" style="font-family:${fp.display};color:${doc.borderAccent};">CHURCH RESOLUTION OF RESPECT</div>
+            <div class="honoree-name" contenteditable="true" onblur="syncInlineField('honoreeFull',this)" style="font-family:${fp.nameFont};color:${doc.headingColor};font-size:${nameSize};">${esc((doc.title+' '+doc.fullName).trim())}</div>
+            <div class="honoree-dates">SUNRISE: <span contenteditable="true" onblur="syncInlineField('sunrise',this)">${esc(doc.sunrise)}</span> &nbsp;✦&nbsp; SUNSET: <span contenteditable="true" onblur="syncInlineField('sunset',this)">${esc(doc.sunset)}</span></div>
+          </div>
+        </div>
+        <div class="scripture-box">“${esc(sc.text)}” — <strong>${esc(sc.ref)}</strong></div>
+      </div>
+      <div class="cert-body two-col" id="certBody">${clausesHTML}</div>
+      ${footerHTML}`;
+  } else if (doc.innerLayout === "modern-plaque") {
+    innerHTML = `
+      <div class="cert-header">
+        <div style="background:${doc.borderPrimary};color:#FCF9F2;padding:12px 18px;border-radius:10px;border:1.5px solid ${doc.borderAccent};margin-bottom:8px;">
+          <div class="cert-church-name" contenteditable="true" onblur="syncInlineField('churchName',this)" style="font-family:${fp.display};color:#FCF9F2;">${esc(doc.churchName)}</div>
+          <div class="cert-church-addr" contenteditable="true" onblur="syncInlineField('churchAddress',this)" style="color:#E9D29A;">${esc(doc.churchAddress)}</div>
+        </div>
+        <div class="honoree-row">
+          ${portraitHTML}
+          <div>
+            <div class="cert-kicker" style="font-family:${fp.display};color:${doc.borderAccent};">RESOLUTION OF RESPECT • IN LOVING MEMORY</div>
+            <div class="honoree-name" contenteditable="true" onblur="syncInlineField('honoreeFull',this)" style="font-family:${fp.nameFont};color:${doc.headingColor};font-size:${nameSize};">${esc((doc.title+' '+doc.fullName).trim())}</div>
+            <div class="honoree-dates">SUNRISE: <span contenteditable="true" onblur="syncInlineField('sunrise',this)">${esc(doc.sunrise)}</span> &nbsp;✦&nbsp; SUNSET: <span contenteditable="true" onblur="syncInlineField('sunset',this)">${esc(doc.sunset)}</span></div>
+          </div>
+        </div>
+        <div class="scripture-ribbon" style="background:${doc.borderAccent}1C;border:1px solid ${doc.borderAccent}66;">“${esc(sc.text)}” — <strong>${esc(sc.ref)}</strong></div>
+      </div>
+      <div class="cert-body" id="certBody">${clausesHTML}</div>
+      ${footerHTML}`;
+  } else {
+    // classic-centered
+    innerHTML = `
+      <div class="cert-header">
+        ${doc.logoData ? `<img class="cert-church-logo" src="${doc.logoData}">` : ''}
+        <div class="cert-church-name" contenteditable="true" onblur="syncInlineField('churchName',this)" style="font-family:${fp.display};color:${doc.headingColor};">${esc(doc.churchName)}</div>
+        <div class="cert-church-addr" contenteditable="true" onblur="syncInlineField('churchAddress',this)">${esc(doc.churchAddress)}</div>
+        <div class="cert-top-rule" style="background:${doc.borderAccent};"></div>
+        <div class="cert-kicker" style="font-family:${fp.display};color:${doc.borderAccent};">CHURCH RESOLUTION OF RESPECT • IN LOVING MEMORY OF</div>
+        <div class="honoree-row">
+          ${portraitHTML}
+          <div class="honoree-meta">
+            <div class="honoree-name" contenteditable="true" onblur="syncInlineField('honoreeFull',this)" style="font-family:${fp.nameFont};color:${doc.headingColor};font-size:${nameSize};">${esc((doc.title+' '+doc.fullName).trim())}</div>
+            <div class="honoree-dates">SUNRISE: <span contenteditable="true" onblur="syncInlineField('sunrise',this)">${esc(doc.sunrise)}</span> &nbsp;✦&nbsp; SUNSET: <span contenteditable="true" onblur="syncInlineField('sunset',this)">${esc(doc.sunset)}</span></div>
+          </div>
+        </div>
+        <div class="scripture-box">“${esc(sc.text)}” — <strong>${esc(sc.ref)}</strong></div>
+      </div>
+      <div class="cert-body" id="certBody">${clausesHTML}</div>
+      ${footerHTML}`;
+  }
+
+  sheet.innerHTML = `${buildBorderSVG(doc.borderStyle, doc.borderPrimary, doc.borderAccent, doc.paperBg, W, H)}<div class="cert-inner" id="certInner">${innerHTML}</div>`;
+  scaleSheetResponsive();
+  autoCheckFit();
+}
+
+function scaleSheetResponsive() {
+  const stage = document.getElementById("sheetStage");
+  const sheet = document.getElementById("paperSheet");
+  if (!stage || !sheet) return;
+  const avail = stage.clientWidth - 8;
+  const baseW = doc.paperSize === "a4" ? 794 : 816;
+  const scale = Math.min(1, avail / baseW);
+  sheet.style.transform = `scale(${scale})`;
+  stage.style.height = `${Math.round((doc.paperSize === "a4" ? 1123 : 1056) * scale)}px`;
+}
+window.addEventListener("resize", scaleSheetResponsive);
+
+function autoCheckFit() {
+  const inner = document.getElementById("certInner");
+  const pill = document.getElementById("fitStatus");
+  if (!inner || !pill) return;
+  const overflowing = inner.scrollHeight > inner.clientHeight + 4;
+  pill.className = overflowing ? "fit-pill warn" : "fit-pill";
+  pill.textContent = overflowing ? "⚠ Text Long — Click Auto-Fit" : "✓ Fits Perfectly on 1 Page";
+}
+
+function autoFitOnePage() {
+  if (doc.docMode !== "resolution") return toast("Guest Book already fits perfectly!");
+  let px = 14.4;
+  doc.fontPx = px;
+  renderSheet();
+  const inner = document.getElementById("certInner");
+  while (inner && inner.scrollHeight > inner.clientHeight + 2 && px > 9.8) {
+    px = Math.round((px - 0.3) * 10) / 10;
+    doc.fontPx = px;
+    document.querySelectorAll(".res-p").forEach(p => p.style.fontSize = px + "px");
+  }
+  document.getElementById("fontSlider").value = doc.fontPx;
+  persistAll(); autoCheckFit();
+  toast(`Auto-fitted cleanly to 1 page (${doc.fontPx}px)!`);
+}
+
+// ==========================================================================
+// SAVED CERTIFICATES FOLDER MODAL
+// ==========================================================================
+function saveToFolder() {
+  if (IS_DEMO) return toast("Saved Certificates Folder unlocks in the Full Version on Etsy!");
+  const snap = JSON.parse(JSON.stringify(doc));
+  snap.savedId = "cert_" + Date.now();
+  snap.savedAt = new Date().toLocaleDateString() + " " + new Date().toTimeString().slice(0,5);
+  savedFolder.unshift(snap);
+  persistAll();
+  toast(`Saved "${doc.title} ${doc.fullName}" to Saved Certificates Folder!`);
+}
+
+function openFolderModal() {
+  renderFolderModal();
+  document.getElementById("folderModal").classList.add("open");
+}
+function closeModals() {
+  document.getElementById("folderModal").classList.remove("open");
+  document.getElementById("settingsModal").classList.remove("open");
+}
+
+function renderFolderModal() {
+  const list = savedFolder.filter(x => {
+    if (!folderSearch.trim()) return true;
+    return (x.fullName + " " + x.churchName + " " + x.title).toLowerCase().includes(folderSearch.toLowerCase());
+  });
+  document.getElementById("folderModalBody").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <h2 style="font-family:'Cinzel',serif;font-size:24px;color:var(--ui-primary);">📁 Saved Certificates Folder (${savedFolder.length})</h2>
+        <div style="font-size:13px;color:var(--muted);">Permanent offline church archive — load, duplicate, or export anytime</div>
+      </div>
+      <button class="btn btn-soft btn-sm" onclick="closeModals()">✕ Close</button>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <input class="input" style="flex:1;min-width:200px;" placeholder="Search saved certificates by name or church..." value="${esc(folderSearch)}" oninput="folderSearch=this.value;renderFolderModal()">
+      <button class="btn btn-royal btn-sm" onclick="saveToFolder();renderFolderModal()">+ Save Current</button>
+      <button class="btn btn-soft btn-sm" onclick="exportBackupJSON()">Export Backup</button>
+      <input type="file" id="importJsonFile" accept=".json" style="display:none;" onchange="importBackupJSON(event)">
+      <button class="btn btn-soft btn-sm" onclick="document.getElementById('importJsonFile').click()">Import Backup</button>
+    </div>
+    ${list.length ? `<div class="folder-grid">${list.map((c, i) => `
+      <div class="folder-card">
+        <div>
+          <span class="folder-tag">${esc(c.borderStyle)}</span>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;margin-top:6px;color:var(--ui-primary);">${esc(c.title)} ${esc(c.fullName)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(c.churchName)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Saved: ${esc(c.savedAt||'—')}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-royal btn-sm" onclick="loadFromFolder(${i})">Open</button>
+          <button class="btn btn-soft btn-sm" onclick="duplicateFromFolder(${i})">Copy</button>
+          <button class="btn btn-soft btn-sm" style="color:var(--warn);" onclick="deleteFromFolder(${i})">Delete</button>
+        </div>
+      </div>`).join("")}</div>` : `<div style="padding:36px;text-align:center;color:var(--muted);background:#FAF8F5;border-radius:14px;">No certificates saved yet. Click <strong>“+ Save Current”</strong> to archive your first resolution!</div>`}
+  `;
+}
+
+function loadFromFolder(i) {
+  if (!savedFolder[i]) return;
+  doc = Object.assign(defaultDoc(settings), JSON.parse(JSON.stringify(savedFolder[i])));
+  persistAll(); renderEditor(); renderSheet(); closeModals();
+  toast(`Opened "${doc.title} ${doc.fullName}"!`);
+}
+function duplicateFromFolder(i) {
+  if (!savedFolder[i]) return;
+  const copy = JSON.parse(JSON.stringify(savedFolder[i]));
+  copy.fullName = copy.fullName + " (Copy)";
+  copy.savedAt = new Date().toLocaleDateString();
+  savedFolder.unshift(copy);
+  persistAll(); renderFolderModal(); toast("Duplicated certificate!");
+}
+function deleteFromFolder(i) {
+  savedFolder.splice(i, 1);
+  persistAll(); renderFolderModal(); toast("Deleted from folder.");
+}
+
+function exportBackupJSON() {
+  if (IS_DEMO) return toast("JSON Backup unlocks in the Full Version on Etsy!");
+  const blob = new Blob([JSON.stringify({ settings, doc, savedFolder }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "church-resolutions-folder-backup.json";
+  a.click();
+  toast("Exported full backup JSON!");
+}
+
+function importBackupJSON(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const p = JSON.parse(ev.target.result);
+      if (p.settings) settings = Object.assign(defaultSettings(), p.settings);
+      if (Array.isArray(p.savedFolder)) savedFolder = p.savedFolder;
+      applyBranding(); persistAll(); renderFolderModal();
+      toast(`Restored ${savedFolder.length} saved certificates!`);
+    } catch { toast("Invalid backup file."); }
+  };
+  r.readAsText(f);
+}
+
+// ==========================================================================
+// WHITE-LABEL SETTINGS MODAL (CHANGE STUDIO NAME, MONOGRAM, DEFAULTS!)
+// ==========================================================================
+function openSettingsModal() {
+  const uiThemes = [
+    { name: "Royal Purple", c: "#3B1954", d: "#280F3B" },
+    { name: "Deep Burgundy", c: "#6B1D2F", d: "#47111E" },
+    { name: "Midnight Navy", c: "#1B2A44", d: "#101B2E" },
+    { name: "Emerald Sanctuary", c: "#1D4A3A", d: "#113025" }
+  ];
+  document.getElementById("settingsModalBody").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <h2 style="font-family:'Cinzel',serif;font-size:24px;color:var(--ui-primary);">⚙ Studio Settings &amp; Branding</h2>
+        <div style="font-size:13px;color:var(--muted);">Customize the app title, church brand name, crest monogram &amp; default church info</div>
+      </div>
+      <button class="btn btn-soft btn-sm" onclick="closeModals()">✕ Close</button>
+    </div>
+
+    <div class="sec-title">Rename App &amp; White-Label Branding</div>
+    <div class="form-grid">
+      <div class="field"><label>Top Studio Brand / Church Label</label><input class="input" id="setKicker" value="${esc(settings.appKicker)}"></div>
+      <div class="field"><label>Main App Title</label><input class="input" id="setAppName" value="${esc(settings.appName)}"></div>
+      <div class="field"><label>Monogram Crest (1–2 Letters)</label><input class="input" id="setCrest" maxlength="2" value="${esc(settings.appCrest)}"></div>
+      <div class="field">
+        <label>Studio Header Theme</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;">
+          ${uiThemes.map(t => `<button class="btn btn-sm" style="background:${t.c};color:#FCF9F2;" onclick="settings.uiColor='${t.c}';settings.uiDark='${t.d}';applyBranding();persistAll();">${t.name}</button>`).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">Default Church Details (Auto-fills New Certificates)</div>
+    <div class="form-grid">
+      <div class="field full"><label>Default Church Name</label><input class="input" id="setDefChurch" value="${esc(settings.defaultChurch)}"></div>
+      <div class="field full"><label>Default Church Address</label><input class="input" id="setDefAddr" value="${esc(settings.defaultAddress)}"></div>
+      <div class="field"><label>Default Pastor Name</label><input class="input" id="setDefPastor" value="${esc(settings.defaultPastor)}"></div>
+      <div class="field"><label>Default Church Clerk</label><input class="input" id="setDefClerk" value="${esc(settings.defaultClerk)}"></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--border);">
+      <button class="btn btn-soft btn-sm" onclick="settings=defaultSettings();applyBranding();persistAll();openSettingsModal();toast('Restored default settings!');">Reset Defaults</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-soft btn-sm" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-royal" onclick="saveSettingsForm()">Save Branding &amp; Settings ✓</button>
+      </div>
+    </div>`;
+  document.getElementById("settingsModal").classList.add("open");
+}
+
+function saveSettingsForm() {
+  settings.appKicker = document.getElementById("setKicker").value.trim() || "SANCTUARY STUDIO";
+  settings.appName = document.getElementById("setAppName").value.trim() || "Church Resolution Builder";
+  settings.appCrest = document.getElementById("setCrest").value.trim() || "Z";
+  settings.defaultChurch = document.getElementById("setDefChurch").value.trim();
+  settings.defaultAddress = document.getElementById("setDefAddr").value.trim();
+  settings.defaultPastor = document.getElementById("setDefPastor").value.trim();
+  settings.defaultClerk = document.getElementById("setDefClerk").value.trim();
+  applyBranding();
+  persistAll();
+  closeModals();
+  toast("Updated Studio Branding & Settings ✓");
+}
+
+function printCertificate() {
+  if (IS_DEMO) return toast("High-Res 300-DPI PDF Printing unlocks in the Full Version on Etsy!");
+  window.print();
+}
+
+loadAll();
+</script>
+</body>
+</html>
